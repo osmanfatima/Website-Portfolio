@@ -1,11 +1,16 @@
+
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Between the Pages | Book Club</title>
 
     <style>
+
+        /* ===== Basic Reset ===== */
         * {
             margin: 0;
             padding: 0;
@@ -19,7 +24,7 @@
             line-height: 1.6;
         }
 
-        /* Header */
+        /* ===== Header ===== */
         header {
             background-color: #5b4038;
             color: white;
@@ -37,7 +42,7 @@
             color: #eadbd0;
         }
 
-        /* Navigation */
+        /* ===== Navigation ===== */
         nav {
             background-color: #76584d;
             text-align: center;
@@ -55,7 +60,7 @@
             color: #e9c6a8;
         }
 
-        /* Welcome section */
+        /* ===== Welcome Section ===== */
         .welcome {
             text-align: center;
             padding: 55px 20px;
@@ -73,7 +78,132 @@
             font-size: 16px;
         }
 
-        /* Books section */
+        /* ===== Reading Journey ===== */
+        .journey-section {
+            background-color: #eadbd0;
+            padding: 50px 20px;
+            text-align: center;
+        }
+
+        .journey-section h2 {
+            font-size: 27px;
+            margin-bottom: 12px;
+        }
+
+        .journey-intro {
+            max-width: 750px;
+            margin: 0 auto 30px;
+            font-size: 16px;
+            line-height: 1.8;
+        }
+
+        .journey-cards {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .journey-card {
+            background-color: #fffdf9;
+            width: 220px;
+            padding: 25px 18px;
+            border-radius: 8px;
+        }
+
+        .journey-card h3 {
+            color: #5b4038;
+            margin-bottom: 8px;
+        }
+
+        .journey-card p {
+            color: #806b60;
+            font-size: 14px;
+        }
+
+        .journey-symbol {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        /* ===== About Section ===== */
+        .about {
+            background-color: #eadbd0;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .about h2 {
+            margin-bottom: 12px;
+        }
+
+        .about p {
+            max-width: 650px;
+            margin: auto;
+        }
+
+        /* ===== Book of the Month ===== */
+        .featured-section {
+            padding: 50px 8%;
+            text-align: center;
+        }
+
+        .featured-section h2 {
+            font-size: 27px;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #806b60;
+            margin-bottom: 30px;
+        }
+
+        .featured-card {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 35px;
+            max-width: 850px;
+            margin: auto;
+            padding: 25px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            text-align: left;
+        }
+
+        .featured-card img {
+            width: 190px;
+            height: 260px;
+            object-fit: cover;
+            border-radius: 6px;
+        }
+
+        .featured-info {
+            max-width: 450px;
+        }
+
+        .featured-label {
+            color: #a16e55;
+            font-size: 13px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .featured-info h3 {
+            color: #5b4038;
+            font-size: 24px;
+            margin: 10px 0 5px;
+        }
+
+        .featured-info .author {
+            color: #806b60;
+            margin-bottom: 12px;
+            font-style: italic;
+        }
+
+        /* ===== Bookshelf Section ===== */
         .books-section {
             padding: 45px 8%;
             text-align: center;
@@ -82,11 +212,6 @@
         .books-section h2 {
             font-size: 27px;
             margin-bottom: 8px;
-        }
-
-        .subtitle {
-            color: #806b60;
-            margin-bottom: 30px;
         }
 
         .books {
@@ -107,6 +232,7 @@
 
         .book:hover {
             transform: translateY(-5px);
+            box-shadow: 0 7px 18px rgba(0,0,0,0.13);
         }
 
         .book img {
@@ -133,23 +259,72 @@
             margin-bottom: 8px;
         }
 
-        /* About section */
-        .about {
+        /* ===== Book Ratings ===== */
+        .ratings-section {
+            padding: 50px 8%;
             background-color: #eadbd0;
             text-align: center;
-            padding: 40px 20px;
         }
 
-        .about h2 {
+        .ratings-section h2 {
+            font-size: 27px;
+            margin-bottom: 8px;
+        }
+
+        .ratings {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .rating-card {
+            background-color: #fffdf9;
+            padding: 22px;
+            width: 250px;
+            border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.07);
+        }
+
+        .rating-card h3 {
+            color: #5b4038;
+            font-size: 17px;
+            margin-bottom: 8px;
+        }
+
+        .stars {
+            color: #b47b43;
+            font-size: 23px;
+            letter-spacing: 3px;
+            margin-bottom: 8px;
+        }
+
+        .rating-card p {
+            color: #806b60;
+            font-size: 13px;
+        }
+
+        /* ===== Reading Note ===== */
+        .reading-note {
+            text-align: center;
+            padding: 45px 20px;
+            background-color: #fffdf9;
+        }
+
+        .reading-note h2 {
+            color: #5b4038;
+            font-size: 25px;
             margin-bottom: 12px;
         }
 
-        .about p {
-            max-width: 650px;
+        .reading-note p {
+            max-width: 600px;
             margin: auto;
+            color: #76584d;
+            font-style: italic;
         }
 
-        /* Quote section */
+        /* ===== Quote Section ===== */
         .quote {
             text-align: center;
             padding: 40px 20px;
@@ -161,7 +336,7 @@
             color: #76584d;
         }
 
-        /* Footer */
+        /* ===== Footer ===== */
         footer {
             background-color: #5b4038;
             color: white;
@@ -170,11 +345,14 @@
             font-size: 13px;
         }
 
-        /* Small screens */
+        /* ===== Small Screens ===== */
         @media (max-width: 600px) {
+
             nav a {
                 margin: 0 7px;
                 font-size: 13px;
+                display: inline-block;
+                padding: 4px 0;
             }
 
             .welcome h2 {
@@ -185,99 +363,324 @@
                 width: 100%;
                 max-width: 300px;
             }
+
+            .featured-card {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .featured-card img {
+                width: 180px;
+                height: 250px;
+            }
+
+            .featured-info h3 {
+                font-size: 21px;
+            }
+
+            .rating-card,
+            .journey-card {
+                width: 100%;
+                max-width: 320px;
+            }
         }
+
     </style>
 </head>
 
 <body>
 
-    <!-- Header -->
+    <!-- ===== Header ===== -->
     <header>
         <h1>Between the Pages</h1>
         <p>For the Love of Books and everything in between.</p>
     </header>
 
-    <!-- Navigation -->
+    <!-- ===== Navigation ===== -->
     <nav>
         <a href="#home">Home</a>
-        <a href="#books">My Bookshelf</a>
+        <a href="#journey">My Journey</a>
         <a href="#about">About</a>
+        <a href="#featured">Book of the Month</a>
+        <a href="#books">My Bookshelf</a>
+        <a href="#ratings">My Ratings</a>
         <a href="#contact">Contact</a>
     </nav>
 
-    <!-- Welcome section -->
+    <!-- ===== Welcome Section ===== -->
     <section class="welcome" id="home">
+
         <h2>Welcome, Fellow Reader!</h2>
+
         <p>
-           Some stories stay with us long after the final page.<br>This is a collection of novels I've loved, stories I've discovered and books I think deserve a place on your shelf!
+            Some stories stay with us long after the final page.<br>
+            This is a collection of novels I've loved, stories I've discovered
+            and books I think deserve a place on your shelf!
         </p>
+
     </section>
 
-    <!-- Books section -->
-    <section class="books-section" id="books">
-        <h2>My Bookshelf</h2>
-        <p class="subtitle">A little peek into my reading world.</p>
+    <!-- ===== My Reading Journey ===== -->
+    <section class="journey-section" id="journey">
 
-        <div class="books">
+        <h2>My Reading Journey</h2>
 
-            <div class="book">
-                <img src="images/Tomorrow I become A Woman.jpeg"
-                     alt="Tomorrow I become A Woman book cover">
+        <p class="journey-intro">
+            It began with a simple love for stories, but over time, reading
+            became something much deeper to me. It became my little escape,
+            a quiet place where I could step away from the noise of everyday
+            life and lose myself in worlds beyond my own. I love the way a
+            story can make you feel connected to people who exist only on its
+            pages, how certain characters begin to feel familiar, and how
+            some words stay with you long after the book is closed. There's
+            something special about discovering different lives, perspectives
+            and emotions through a story. And of course, there's the occasional
+            promise of <em>just one more chapter</em> that somehow turns into
+            an entire night.
+        </p>
 
-                <h3>Tomorrow I become A Woman</h3>
-                <p class="author">By Aiwanose Odafen.</p>
-                <p class="genre">Literary Fiction</p>
+        <div class="journey-cards">
+
+            <div class="journey-card">
+
+                <div class="journey-symbol">♡</div>
+
+                <h3>Favourite Genres</h3>
+
                 <p>
-                  A moving story set in Nigeria, following Obianuju (Uju) as she navigates marriage, family expectations and the challenges faced by women in a traditional society. Through friendship, love and difficult experiences, she learns to find her own voice and strength.  
+                    Literary fiction, classic literature, historical fiction
+                    and stories that make me think.
                 </p>
+
             </div>
 
-            <div class="book">
-                <img src="images/A Thousand Splendid Suns.jpeg"
-                     alt="A Thousand Splendid Suns book cover">
+            <div class="journey-card">
 
-                <h3>A Thousand Splendid Suns</h3>
-                <p class="author">By Khaled Hosseini.</p>
-                <p class="genre">Historical Fiction</p>
+                <div class="journey-symbol">✧</div>
+
+                <h3>My Reading Goals</h3>
+
                 <p>
-A moving story of two Afghan women, Mariam and Laila, whose lives become intertwined through hardship, loss and war. Despite their difficult circumstances, an unexpected friendship grows between them, revealing the strength of love, sacrifice and the human spirit.
+                    Discover new authors, explore unfamiliar genres
+                    and make more time for reading.
                 </p>
+
             </div>
 
-            <div class="book">
-                <img src="images/The Seven Year Slip.jpeg"
-                     alt="The Seven Year Slipbook cover">
+            <div class="journey-card">
 
-                <h3>The Seven Year Slip</h3>
-                <p class="author">By Ashley Poston.</p>
-                <p class="genre">Contemporary Romance | Magical Realism Novel</p>
+                <div class="journey-symbol">❀</div>
+
+                <h3>What Reading Means to Me</h3>
+
                 <p>
-                   Clementine is trying to move forward with her life when she discovers something unusual about her late aunt's apartment: it connects two different points in time, seven years apart. When she meets a charming stranger living in the past, an unexpected love story begins. A beautiful tale of love, grief, healing and the importance of timing.
+                    Reading is my way of slowing down, getting lost in
+                    another world and discovering little pieces of life
+                    through stories.
                 </p>
+
             </div>
 
         </div>
+
     </section>
 
-    <!-- About section -->
+    <!-- ===== About This Book Club ===== -->
     <section class="about" id="about">
+
         <h2>About This Book Club</h2>
+
         <p>
             Between the Pages is my personal reading space. It is where I
             collect stories I enjoy, share what they are about and encourage
             other readers to explore the wonderful world of books.
         </p>
+
     </section>
 
-    <!-- Quote section -->
+    <!-- ===== Book of the Month ===== -->
+    <section class="featured-section" id="featured">
+
+        <h2>Book of the Month</h2>
+
+        <p class="subtitle">A special pick for curious readers.</p>
+
+        <div class="featured-card">
+
+            <img src="images/A Thousand Splendid Suns.jpeg"
+                 alt="A Thousand Splendid Suns book cover">
+
+            <div class="featured-info">
+
+                <p class="featured-label">This Month's Pick</p>
+
+                <h3>A Thousand Splendid Suns</h3>
+
+                <p class="author">By Khaled Hosseini</p>
+
+                <p>
+                    A powerful story of friendship, sacrifice and resilience.
+                    This unforgettable novel reminds us of the strength of
+                    human connection even in the most difficult circumstances.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ===== My Bookshelf ===== -->
+    <section class="books-section" id="books">
+
+        <h2>My Bookshelf</h2>
+
+        <p class="subtitle">A little peek into my reading world.</p>
+
+        <div class="books">
+
+            <div class="book">
+
+                <img src="images/Tomorrow I become A Woman.jpeg"
+                     alt="Tomorrow I Become a Woman book cover">
+
+                <h3>Tomorrow I Become a Woman</h3>
+
+                <p class="author">By Aiwanose Odafen.</p>
+
+                <p class="genre">Literary Fiction</p>
+
+                <p>
+                    A moving story set in Nigeria, following Obianuju (Uju)
+                    as she navigates marriage, family expectations and the
+                    challenges faced by women in a traditional society.
+                    Through friendship, love and difficult experiences,
+                    she learns to find her own voice and strength.
+                </p>
+
+            </div>
+
+            <div class="book">
+
+                <img src="images/A Thousand Splendid Suns.jpeg"
+                     alt="A Thousand Splendid Suns book cover">
+
+                <h3>A Thousand Splendid Suns</h3>
+
+                <p class="author">By Khaled Hosseini.</p>
+
+                <p class="genre">Historical Fiction</p>
+
+                <p>
+                    A moving story of two Afghan women, Mariam and Laila,
+                    whose lives become intertwined through hardship, loss
+                    and war. Despite their difficult circumstances, an
+                    unexpected friendship grows between them, revealing
+                    the strength of love, sacrifice and the human spirit.
+                </p>
+
+            </div>
+
+            <div class="book">
+
+                <img src="images/The Seven Year Slip.jpeg"
+                     alt="The Seven Year Slip book cover">
+
+                <h3>The Seven Year Slip</h3>
+
+                <p class="author">By Ashley Poston.</p>
+
+                <p class="genre">Contemporary Romance | Magical Realism</p>
+
+                <p>
+                    Clementine is trying to move forward with her life when
+                    she discovers something unusual about her late aunt's
+                    apartment: it connects two different points in time,
+                    seven years apart. When she meets a charming stranger
+                    living in the past, an unexpected love story begins.
+                    A beautiful tale of love, grief, healing and the
+                    importance of timing.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ===== My Book Ratings ===== -->
+    <section class="ratings-section" id="ratings">
+
+        <h2>My Book Ratings</h2>
+
+        <p class="subtitle">A little rating for every reading experience.</p>
+
+        <div class="ratings">
+
+            <div class="rating-card">
+
+                <h3>Tomorrow I Become a Woman</h3>
+
+                <div class="stars">★★★★★</div>
+
+                <p>A powerful and thought-provoking read.</p>
+
+            </div>
+
+            <div class="rating-card">
+
+                <h3>A Thousand Splendid Suns</h3>
+
+                <div class="stars">★★★★★</div>
+
+                <p>A deeply moving and unforgettable story.</p>
+
+            </div>
+
+            <div class="rating-card">
+
+                <h3>The Seven Year Slip</h3>
+
+                <div class="stars">★★★★☆</div>
+
+                <p>A beautiful story about love and timing.</p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ===== A Little Reminder for Readers ===== -->
+    <section class="reading-note">
+
+        <h2>A Little Reminder for Readers</h2>
+
+        <p>
+            There is no perfect pace for reading. Some books take days,
+            others take months, but every page is a little journey.
+            Enjoy the story, one chapter at a time.
+        </p>
+
+    </section>
+
+    <!-- ===== George R.R. Martin Quote ===== -->
     <section class="quote">
+
         <p>"A reader lives a thousand lives before they die."</p>
+
         <p>— George R.R. Martin</p>
+
     </section>
 
-    <!-- Footer -->
+    <!-- ===== Footer ===== -->
     <footer id="contact">
-        <p>Between the Pages &copy; 2026 | Made with love for readers.</p>
+
+        <p>
+            Between the Pages &copy; 2026 |
+            Made with love for readers.
+        </p>
+
     </footer>
 
 </body>
