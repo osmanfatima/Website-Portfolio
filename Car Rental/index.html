@@ -2,631 +2,624 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Fatima's Motors - Car Rental</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Fatima's Motors car rental website.">
+    <title>Fatima's Motors | Car Rental</title>
 
-<style>
+    <style>
+        :root {
+            --navy: #1f3b4d;
+            --orange: #ffb347;
+            --orange-dark: #ff9a1f;
+            --teal: #2e6f73;
+            --cream: #fdf6ec;
+            --sand: #f4eadb;
+            --border: #e5d9c5;
+            --soft: #d9ecec;
+            --grey: #777;
+        }
 
-/* ===== BASIC RESET ===== */
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-body {
-    font-family: Georgia, "Trebuchet MS", sans-serif;
-    background-color: #fdf6ec;
-    color: #2b2b2b;
-    line-height: 1.6;
-}
+        html { scroll-behavior: smooth; }
 
-a {
-    text-decoration: none;
-    color: inherit;
-}
+        body {
+            font-family: Georgia, "Trebuchet MS", sans-serif;
+            background: var(--cream);
+            color: #2b2b2b;
+            line-height: 1.6;
+        }
 
-/* ===== HEADER / NAVIGATION ===== */
-header {
-    background-color: #1f3b4d;
-    padding: 18px 8%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 15px;
-}
+        a { text-decoration: none; color: inherit; }
 
-.logo {
-    color: #ffb347;
-    font-size: 28px;
-    font-weight: bold;
-}
+        section { padding: 75px 8%; }
 
-.logo span {
-    color: white;
-}
+        .title {
+            text-align: center;
+            font-size: 34px;
+            color: var(--navy);
+            margin-bottom: 10px;
+        }
 
-nav {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 25px;
-}
+        .subtitle {
+            text-align: center;
+            color: var(--grey);
+            margin-bottom: 40px;
+        }
 
-nav a {
-    color: white;
-    font-size: 16px;
-}
+        /* REUSABLE GRID AND BUTTONS */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 25px;
+            align-items: stretch;
+        }
 
-nav a:hover {
-    color: #ffb347;
-}
+        .card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s;
+        }
 
-/* ===== HERO SECTION ===== */
-.hero {
-    background-image:
-        linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)),
-        url("images/Car Showroom.jpg");
+        .card:hover { transform: translateY(-6px); }
 
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
+        .btn {
+            display: inline-block;
+            background: var(--orange);
+            color: var(--navy);
+            padding: 12px 30px;
+            border: none;
+            border-radius: 30px;
+            font: bold 15px Georgia, sans-serif;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.3s;
+        }
 
-    color: white;
-    text-align: center;
-    padding: 160px 8%;
-}
+        .btn:hover {
+            background: var(--orange-dark);
+            transform: translateY(-2px);
+        }
 
-.hero h1 {
-    font-size: 45px;
-    text-shadow: 0 3px 10px rgba(0,0,0,0.7);
-    margin-bottom: 15px;
-}
+        .btn-outline {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
 
-.hero p {
-    text-shadow: 0 2px 6px rgba(0,0,0,0.7);
-    margin-bottom: 0;
-}
+        .btn-outline:hover {
+            background: white;
+            color: var(--navy);
+        }
 
-/* ===== BUTTONS ===== */
-.btn {
-    display: block;
-    background-color: #ffb347;
-    color: #1f3b4d;
-    width: fit-content;
-    margin: 20px auto 0;
-    padding: 12px 30px;
-    border-radius: 30px;
-    font-weight: bold;
-    border: none;
-    cursor: pointer;
-    font-size: 16px;
-    font-family: inherit;
-}
+        /* HEADER */
+        header {
+            background: var(--navy);
+            padding: 18px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
 
-.btn:hover {
-    background-color: #ff9a1f;
-}
+        .logo {
+            color: var(--orange);
+            font-size: 28px;
+            font-weight: bold;
+        }
 
-/* ===== GENERAL SECTIONS ===== */
-section {
-    padding: 70px 8%;
-}
+        .logo span { color: white; }
 
-.title {
-    text-align: center;
-    font-size: 34px;
-    color: #1f3b4d;
-    margin-bottom: 10px;
-}
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+        }
 
-.subtitle {
-    text-align: center;
-    color: #777;
-    margin-bottom: 40px;
-}
+        nav a { color: white; font-size: 15px; }
+        nav a:hover { color: var(--orange); }
 
-/* ===== CAR CARDS ===== */
-.cars {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 25px;
-}
+        /* HERO */
+        .hero {
+            background:
+                linear-gradient(rgba(0,0,0,0.48), rgba(0,0,0,0.48)),
+                url("images/Car Showroom.jpg") center / cover no-repeat;
+            color: white;
+            text-align: center;
+            padding: 155px 8%;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.7);
+        }
 
-.car {
-    background-color: white;
-    border-radius: 15px;
-    overflow: hidden;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
-    transition: transform 0.3s;
-}
+        .hero h1 {
+            font-size: 48px;
+            line-height: 1.2;
+            margin-bottom: 18px;
+        }
 
-.car:hover {
-    transform: translateY(-8px);
-}
+        .hero h1 span { color: var(--orange); }
+        .hero h2 { font-size: 21px; font-weight: normal; margin-bottom: 12px; }
+        .hero p { max-width: 650px; margin: 0 auto 25px; }
+        .hero .btn { margin: 5px; }
 
-/* All car images have equal dimensions */
-.car-img {
-    width: 100%;
-    height: 200px;
-    display: block;
-    object-fit: cover;
-}
+        /* OCCASIONS */
+        .occasions { background: var(--sand); }
 
-.car-info {
-    padding: 20px;
-}
+        .occasion {
+            padding: 30px 22px;
+            text-align: center;
+            border-bottom: 4px solid var(--teal);
+        }
 
-.car-info h3 {
-    color: #1f3b4d;
-}
+        .occasion-icon { font-size: 35px; margin-bottom: 12px; }
+        .occasion h3 { color: var(--navy); margin-bottom: 8px; }
+        .occasion p { color: var(--grey); font-size: 14px; }
 
-.car-info p {
-    color: #777;
-    font-size: 14px;
-}
+        /* CARDS */
+        .car {
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
 
-.price {
-    color: #2e6f73;
-    font-size: 22px;
-    font-weight: bold;
-    margin: 10px 0;
-}
+        .car img {
+            display: block;
+            width: 100%;
+            height: 210px;
+            object-fit: cover;
+        }
 
-.price small {
-    font-size: 14px;
-    color: #999;
-}
+        .car-info {
+            padding: 22px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
 
-/* ===== HOW IT WORKS ===== */
-.steps-bg {
-    background-color: #2e6f73;
-}
+        .car-info h3 {
+            color: var(--navy);
+            font-size: 21px;
+            margin-bottom: 5px;
+        }
 
-.steps-bg .title {
-    color: white;
-}
+        .car-info p { color: var(--grey); font-size: 14px; }
 
-.steps-bg .subtitle {
-    color: #d9ecec;
-}
+        .car-tag {
+            display: inline-block;
+            align-self: flex-start;
+            background: #e4f0ed;
+            color: var(--teal);
+            font-size: 12px;
+            font-weight: bold;
+            padding: 5px 11px;
+            border-radius: 20px;
+            margin: 10px 0;
+        }
 
-.steps {
-    display: flex;
-    gap: 25px;
-    flex-wrap: wrap;
-}
+        .price {
+            color: var(--teal);
+            font-size: 22px;
+            font-weight: bold;
+            margin-top: auto;
+            padding: 12px 0 15px;
+        }
 
-.step {
-    flex: 1;
-    min-width: 200px;
-    background-color: rgba(255,255,255,0.1);
-    color: white;
-    padding: 30px;
-    border-radius: 15px;
-    text-align: center;
-}
-.booking button {
-    grid-column: 1 / -1;
-    width: 150px;
-    justify-self: center;
-}
+        .price small {
+            color: #999;
+            font-size: 14px;
+            font-weight: normal;
+        }
 
-.num {
-    width: 50px;
-    height: 50px;
-    background-color: #ffb347;
-    color: #1f3b4d;
-    border-radius: 50%;
-    font-size: 22px;
-    font-weight: bold;
-    line-height: 50px;
-    margin: 0 auto 15px;
-}
+        .car .btn {
+            display: block;
+            width: 100%;
+        }
 
-/* ===== BOOKING FORM ===== */
-.booking {
-    background-color: white;
-    width: 100%;
-    max-width: 1100px;
-    margin: 0 auto;
-    padding: 30px;
-    border-radius: 15px;
-    box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+        /* DARK SECTIONS */
+        .dark .title { color: white; }
+        .dark .subtitle { color: var(--soft); }
 
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
-    align-items: end;
-}
+        .why-us { background: var(--navy); }
 
-.field {
-    width: 100%;
-}
+        .steps-bg {
+            background: var(--teal);
+            padding-top: 55px;
+            padding-bottom: 55px;
+        }
 
-.field label {
-    display: block;
-    font-size: 14px;
-    color: #2e6f73;
-    margin-bottom: 7px;
-    font-weight: bold;
-}
+        .tile {
+            padding: 28px;
+            text-align: center;
+            color: white;
+        }
 
-.field input,
-.field select {
-    width: 100%;
-    height: 45px;
-    padding: 10px;
-    border: 2px solid #e5d9c5;
-    border-radius: 8px;
-    font-size: 15px;
-    font-family: inherit;
-}
+        .tile h3 { color: var(--orange); margin-bottom: 10px; }
+        .tile p { color: var(--soft); font-size: 14px; }
+        .benefit-icon { font-size: 34px; margin-bottom: 12px; }
 
-.booking .btn {
-    width: 100%;
-    height: 45px;
-}
+        /* HOW IT WORKS */
+        .steps {
+            list-style: none;
+            max-width: 650px;
+            margin: 0 auto;
+        }
 
-/* ===== CONTACT FORM ===== */
-.contact-box {
-    max-width: 550px;
-    width: 100%;
-    margin: auto;
-    background-color: white;
-    padding: 30px;
-    border-radius: 15px;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
-}
+        .steps li {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            padding: 14px 0;
+            color: white;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+        }
 
-.contact-box input,
-.contact-box textarea {
-    width: 100%;
-    padding: 12px;
-    margin-bottom: 15px;
-    border: 2px solid #e5d9c5;
-    border-radius: 8px;
-    font-size: 15px;
-    font-family: inherit;
-}
+        .steps li:last-child { border: none; }
 
-.contact-box textarea {
-    resize: vertical;
-    display: block;
-}
+        .num {
+            flex-shrink: 0;
+            width: 42px;
+            height: 42px;
+            background: var(--orange);
+            color: var(--navy);
+            border-radius: 50%;
+            font-size: 20px;
+            font-weight: bold;
+            line-height: 42px;
+            text-align: center;
+        }
 
-.contact-box button {
-    width: 100%;
-}
+        .steps h3 { font-size: 18px; }
+        .steps p { color: var(--soft); font-size: 14px; }
 
-/* ===== FOOTER ===== */
-footer {
-    background-color: #1f3b4d;
-    color: #d9ecec;
-    text-align: center;
-    padding: 25px;
-}
+        /* FORMS */
+        .form-box {
+            background: white;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 32px;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
 
-footer span {
-    color: #ffb347;
-}
+        .booking {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 22px;
+            align-items: end;
+        }
 
-/* ===== TABLET RESPONSIVENESS ===== */
-@media (max-width: 900px) {
+        label {
+            display: block;
+            color: var(--teal);
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 7px;
+        }
 
-    .booking {
-        grid-template-columns: repeat(2, 1fr);
-    }
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            font: inherit;
+            font-size: 14px;
+            background: white;
+        }
 
-}
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--teal);
+        }
 
-/* ===== MOBILE RESPONSIVENESS ===== */
-@media (max-width: 600px) {
+        textarea { resize: vertical; }
 
-    header {
-        justify-content: center;
-        text-align: center;
-    }
+        .form-box .btn { width: 100%; }
+        .booking .btn { grid-column: 1 / -1; }
 
-    nav {
-        justify-content: center;
-        gap: 15px;
-    }
+        /* CONTACT */
+        .contact-wrap {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            max-width: 1000px;
+            margin: 0 auto;
+            align-items: start;
+        }
 
-    nav a {
-        font-size: 14px;
-    }
+        .contact-info h3 {
+            color: var(--navy);
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
 
-    .hero {
-        padding: 100px 5%;
-    }
+        .contact-info p { color: var(--grey); margin-bottom: 14px; }
+        .contact-info a { color: var(--teal); font-weight: bold; }
+        .contact-info a:hover { text-decoration: underline; }
 
-    .hero h1 {
-        font-size: 32px;
-    }
+        .contact-box {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
 
-    .booking {
-        grid-template-columns: 1fr;
-        padding: 20px;
-    }
+        /* FOOTER */
+        footer {
+            background: var(--navy);
+            color: var(--soft);
+            text-align: center;
+            padding: 25px;
+            font-size: 14px;
+        }
 
-    section {
-        padding: 50px 5%;
-    }
+        footer span { color: var(--orange); }
 
-    .title {
-        font-size: 28px;
-    }
+        /* MOBILE */
+        @media (max-width: 600px) {
+            header { justify-content: center; text-align: center; }
+            nav { justify-content: center; gap: 15px; }
+            nav a { font-size: 13px; }
 
-}
+            .hero { padding: 100px 5%; }
+            .hero h1 { font-size: 33px; }
+            .hero h2 { font-size: 18px; }
 
-</style>
+            section { padding: 55px 5%; }
+            .title { font-size: 28px; }
+            .form-box { padding: 22px; }
+        }
+    </style>
 </head>
 
 <body>
 
-<!-- ===== HEADER ===== -->
-<header>
+    <!-- HEADER -->
+    <header>
+        <div class="logo">Fatima's <span>Motors</span></div>
 
-    <div class="logo">Fatima's<span>Motors</span></div>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#occasions">Occasions</a>
+            <a href="#cars">Our Cars</a>
+            <a href="#how">How It Works</a>
+            <a href="#book">Book</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
 
-    <nav>
-        <a href="#home">Home</a>
-        <a href="#cars">Cars</a>
-        <a href="#how">How it Works</a>
-        <a href="#book">Book</a>
-        <a href="#contact">Contact</a>
-    </nav>
-
-</header>
-
-<!-- ===== HERO SECTION ===== -->
-<div class="hero" id="home">
-
-    <h1>Rent Your <span>Dream Car</span> Today</h1>
-
-    <h2>Your Plans. Your Pace. Your Perfect ride.</h2>
-   
-   </p>The right car makes all the difference. Find yours and let the journey begin.
-
-
-    <a href="#cars" class="btn">Browse Cars</a>
-
-</div>
-
-<!-- ===== CARS SECTION ===== -->
-<section id="cars">
-
-    <h2 class="title">Our Cars</h2>
-
-    <p class="subtitle">Choose the perfect ride for your trip</p>
-
-    <div class="cars">
-
-        <!-- CAR 1 -->
-        <div class="car">
-
-            <img src="images/Toyota Corolla.jpg"
-                 alt="Toyota Corolla"
-                 class="car-img">
-
-            <div class="car-info">
-
-                <h3>Toyota Corolla</h3>
-
-                <p>5 Seats · Automatic · Petrol</p>
-
-                <div class="price">
-                    Ksh 8,000<small>/day</small>
-                </div>
-
-                <a href="#book" class="btn">Rent Now</a>
-
-            </div>
-        </div>
-
-        <!-- CAR 2 -->
-        <div class="car">
-
-            <img src="images/Jeep Wrangler.jpg"
-                 alt="Jeep Wrangler"
-                 class="car-img">
-
-            <div class="car-info">
-
-                <h3>Jeep Wrangler</h3>
-
-                <p>SUV · 5 Seats · Automatic · Petrol </p>
-
-                <div class="price">
-                    Ksh 50,000<small>/day</small>
-                </div>
-
-                <a href="#book" class="btn">Rent Now</a>
-
-            </div>
-        </div>
-
-        <!-- CAR 3 -->
-        <div class="car">
-
-            <img src="images/Range Rover.jpg"
-                 alt="Range Rover Vogue"
-                 class="car-img">
-
-            <div class="car-info">
-
-                <h3>Range Rover Vogue</h3>
-
-                <p>Suv · 5 Seats · Automatic · Petrol</p>
-
-                <div class="price">
-                    Ksh 60,000<small>/day</small>
-                </div>
-
-                <a href="#book" class="btn">Rent Now</a>
-
-            </div>
-        </div>
-
-        <!-- CAR 4 -->
-        <div class="car">
-
-            <img src="images/Mercedes-Benz.jpg"
-                 alt="Mercedes-Benz"
-                 class="car-img">
-
-            <div class="car-info">
-
-                <h3>Mercedes-Benz</h3>
-
-                <p>Sedan · 5 Seats · Automatic · Petrol</p>
-
-                <div class="price">
-                    Ksh 30,000<small>/day</small>
-                </div>
-
-                <a href="#book" class="btn">Rent Now</a>
-
-            </div>
-        </div>
-
+    <!-- HERO -->
+    <div class="hero" id="home">
+        <h1>The Right Car for <span>Every Journey.</span></h1>
+        <h2>Your Plans. Your Pace. Your Perfect Ride.</h2>
+        <p>From everyday travel to special occasions, find a vehicle that fits your plans and makes every journey worthwhile.</p>
+        <a href="#cars" class="btn">Explore Our Cars</a>
+        <a href="#contact" class="btn btn-outline">Ask a Question</a>
     </div>
 
-</section>
+    <!-- OCCASIONS -->
+    <section class="occasions" id="occasions">
+        <h2 class="title">Whatever the Occasion</h2>
+        <p class="subtitle">Wherever life takes you, we have a ride for the journey.</p>
 
-<!-- ===== HOW IT WORKS ===== -->
-<section class="steps-bg" id="how">
+        <div class="grid">
+            <div class="card occasion">
+                <div class="occasion-icon">🎓</div>
+                <h3>Special Occasions</h3>
+                <p>Make graduations, celebrations and memorable moments even more special.</p>
+            </div>
 
-    <h2 class="title">How It Works</h2>
+            <div class="card occasion">
+                <div class="occasion-icon">🌴</div>
+                <h3>Family Getaways</h3>
+                <p>Enjoy family trips and holidays with a comfortable ride for everyone.</p>
+            </div>
 
-    <p class="subtitle">Pick It. Book It. Drive It.</p>
+            <div class="card occasion">
+                <div class="occasion-icon">💼</div>
+                <h3>Business Travel</h3>
+                <p>Travel for meetings, work events and professional commitments.</p>
+            </div>
 
-    <div class="steps">
-
-        <div class="step">
-
-            <div class="num">1</div>
-
-            <h3>Choose a Car</h3>
-
-            <p>Pick the car that fits your needs and budget.</p>
-
+            <div class="card occasion">
+                <div class="occasion-icon">🚚</div>
+                <h3>Everyday Needs</h3>
+                <p>Find convenient transport for errands, moving and daily activities.</p>
+            </div>
         </div>
+    </section>
 
-        <div class="step">
+    <!-- CARS -->
+    <section id="cars">
+        <h2 class="title">Explore Our Cars</h2>
+        <p class="subtitle">Find a vehicle that matches your journey and budget.</p>
 
-            <div class="num">2</div>
+        <div class="grid">
+            <div class="card car">
+                <img src="images/Toyota Corolla.jpg" alt="Toyota Corolla">
+                <div class="car-info">
+                    <h3>Toyota Corolla</h3>
+                    <p>5 Seats · Automatic · Petrol</p>
+                    <span class="car-tag">Everyday Travel</span>
+                    <div class="price">Ksh 8,000<small>/day</small></div>
+                    <a href="#book" class="btn">Rent Now</a>
+                </div>
+            </div>
 
-            <h3>Book Online</h3>
+            <div class="card car">
+                <img src="images/Jeep Wrangler.jpg" alt="Jeep Wrangler">
+                <div class="car-info">
+                    <h3>Jeep Wrangler</h3>
+                    <p>SUV · 5 Seats · Automatic · Petrol</p>
+                    <span class="car-tag">Adventure Trips</span>
+                    <div class="price">Ksh 50,000<small>/day</small></div>
+                    <a href="#book" class="btn">Rent Now</a>
+                </div>
+            </div>
 
-            <p>Select your dates and confirm your booking.</p>
+            <div class="card car">
+                <img src="images/Range Rover.jpg" alt="Range Rover Vogue">
+                <div class="car-info">
+                    <h3>Range Rover Vogue</h3>
+                    <p>SUV · 5 Seats · Automatic · Petrol</p>
+                    <span class="car-tag">Luxury Travel</span>
+                    <div class="price">Ksh 60,000<small>/day</small></div>
+                    <a href="#book" class="btn">Rent Now</a>
+                </div>
+            </div>
 
+            <div class="card car">
+                <img src="images/Mercedes-Benz.jpg" alt="Mercedes-Benz">
+                <div class="car-info">
+                    <h3>Mercedes-Benz</h3>
+                    <p>Sedan · 5 Seats · Automatic · Petrol</p>
+                    <span class="car-tag">Executive Travel</span>
+                    <div class="price">Ksh 30,000<small>/day</small></div>
+                    <a href="#book" class="btn">Rent Now</a>
+                </div>
+            </div>
         </div>
+    </section>
 
-        <div class="step">
+    <!-- WHY CHOOSE US -->
+    <section class="dark why-us">
+        <h2 class="title">Why Choose Fatima's Motors?</h2>
+        <p class="subtitle">Making your car rental experience simple and convenient.</p>
 
-            <div class="num">3</div>
+        <div class="grid">
+            <div class="tile">
+                <div class="benefit-icon">🚘</div>
+                <h3>Variety of Vehicles</h3>
+                <p>Explore different vehicle options to suit your preferences, plans and budget.</p>
+            </div>
 
-            <h3>Drive Away</h3>
+            <div class="tile">
+                <div class="benefit-icon">📅</div>
+                <h3>Convenient Booking</h3>
+                <p>Find your preferred vehicle and choose the dates that work best for your plans.</p>
+            </div>
 
-            <p>Pick up your keys and enjoy the road!</p>
-
+            <div class="tile">
+                <div class="benefit-icon">✨</div>
+                <h3>Travel Your Way</h3>
+                <p>Whether it is a short trip or a special occasion, find a car that fits your journey.</p>
+            </div>
         </div>
+    </section>
 
-    </div>
+    <!-- HOW IT WORKS -->
+    <section class="dark steps-bg" id="how">
+        <h2 class="title">How It Works</h2>
+        <p class="subtitle">Pick It. Book It. Drive It.</p>
 
-</section>
+        <ol class="steps">
+            <li>
+                <span class="num">1</span>
+                <div>
+                    <h3>Choose a Car</h3>
+                    <p>Explore our vehicles and choose one that suits your needs and budget.</p>
+                </div>
+            </li>
 
-<!-- ===== BOOKING FORM ===== -->
-<section id="book">
+            <li>
+                <span class="num">2</span>
+                <div>
+                    <h3>Make an Inquiry</h3>
+                    <p>Select your preferred dates and provide your booking details.</p>
+                </div>
+            </li>
 
-    <h2 class="title">Book Your Car</h2>
+            <li>
+                <span class="num">3</span>
+                <div>
+                    <h3>Enjoy Your Journey</h3>
+                    <p>Once your booking is confirmed, get ready to hit the road!</p>
+                </div>
+            </li>
+        </ol>
+    </section>
 
-    <p class="subtitle">Pick your place and dates</p>
+    <!-- BOOKING -->
+    <section id="book">
+        <h2 class="title">Find Your Perfect Ride</h2>
+        <p class="subtitle">Tell us where and when you need a car.</p>
 
-    <form class="booking">
+        <form class="form-box booking">
+            <div>
+                <label for="pickupLocation">Pick-up Location</label>
+                <input type="text" id="pickupLocation" name="pickupLocation" placeholder="Enter pick-up location" required>
+            </div>
 
+            <div>
+                <label for="returnLocation">Return Location</label>
+                <input type="text" id="returnLocation" name="returnLocation" placeholder="Enter return location" required>
+            </div>
 
-        <div class="field">
+            <div>
+                <label for="pickup">Pick-up Date</label>
+                <input type="date" id="pickup" name="pickup" required>
+            </div>
 
-            <label for="pickup">Pick-up Date</label>
+            <div>
+                <label for="return">Return Date</label>
+                <input type="date" id="return" name="return" required>
+            </div>
 
-            <input type="date"
-                   id="pickup"
-                   required>
+            <div>
+                <label for="carType">Select Car Type</label>
+                <select id="carType" name="carType" required>
+                    <option value="">Select a vehicle</option>
+                    <option value="Toyota Corolla">Toyota Corolla - Economy</option>
+                    <option value="Jeep Wrangler">Jeep Wrangler - Adventure SUV</option>
+                    <option value="Range Rover">Range Rover - Premium SUV</option>
+                    <option value="Mercedes-Benz">Mercedes-Benz - Executive Luxury</option>
+                </select>
+            </div>
 
+            <button type="submit" class="btn">Check Availability</button>
+        </form>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+        <h2 class="title">Get in Touch</h2>
+        <p class="subtitle">Have a question? We'd love to hear from you.</p>
+
+        <div class="contact-wrap">
+            <div class="contact-info">
+                <h3>Not ready to book?</h3>
+                <p>You don't have to rent to ask. Call, message or email us about prices, availability or anything else.</p>
+                <p>📞 <a href="tel:+254700000000">+254 796 686 394</a></p>
+                <p>💬 <a href="https://wa.me/254796686394">Chat on WhatsApp</a></p>
+                <p>✉️ <a href="mailto:hello@fatimasmotors.example">hello@fatimasmotors.com</a></p>
+            </div>
+
+            <form class="form-box contact-box">
+                <input type="text" name="name" placeholder="Your Name" aria-label="Your Name" required>
+                <input type="email" name="email" placeholder="Your Email" aria-label="Your Email" required>
+
+                <select name="topic" aria-label="What is your inquiry about?" required>
+                    <option value="">What is your inquiry about?</option>
+                    <option value="Prices">Prices</option>
+                    <option value="Availability">Availability</option>
+                    <option value="Long-term rental">Long-term rental</option>
+                    <option value="Something else">Something else</option>
+                </select>
+
+                <textarea name="message" rows="4" placeholder="Your Message" aria-label="Your Message" required></textarea>
+                <button type="submit" class="btn">Send Inquiry</button>
+            </form>
         </div>
+    </section>
 
-        <div class="field">
-
-            <label for="return">Return Date</label>
-
-            <input type="date"
-                   id="return"
-                   required>
-
-        </div>
-
-        <div class="field">
-
-            <label for="carType">Select Car Type</label>
-
-            <select id="carType" name="carTyoe" required>
-                <option value="">Selrct a vehicle</option>
-                <option value="Toyota Corolla">Toyota Corolla - Economy</option>
-                <option value="Jeep Wrangler">Jeep Wrangler - Adventure SUV</option>
-                <option value="Range Rover">Range Rover - Premium SUV</option>
-                <option value="Mercedes-Benz">Mercedes-Benz - Executive Luxury</option>
-            </select>
-
-            
-
-        </div>
-
-        <button type="submit" class="btn">Search</button>
-
-    </form>
-
-</section>
-
-<!-- ===== CONTACT SECTION ===== -->
-<section id="contact">
-
-    <h2 class="title">Contact Us</h2>
-
-    <p class="subtitle">Have a question? Send us a message</p>
-
-    <form class="contact-box">
-
-        <input type="text"
-               placeholder="Your Name"
-               aria-label="Your Name"
-               required>
-
-        <input type="email"
-               placeholder="Your Email"
-               aria-label="Your Email"
-               required>
-
-        <textarea rows="4"
-                  placeholder="Your Message"
-                  aria-label="Your Message"
-                  required></textarea>
-
-        <button type="submit" class="btn">Send Message</button>
-
-    </form>
-
-</section>
-
-<!-- ===== FOOTER ===== -->
-<footer>
-
-    <p>&copy; 2026 <span>Fatima's Motors</span> Car Rental. All rights reserved.</p>
-
-</footer>
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2026 <span>Fatima's Motors</span> Car Rental. All rights reserved.</p>
+    </footer>
 
 </body>
 </html>
