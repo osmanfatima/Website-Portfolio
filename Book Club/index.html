@@ -10,7 +10,18 @@
 
     <style>
 
-        /* ===== Basic Reset ===== */
+        /* ===== Basic Reset & Colours ===== */
+        :root {
+            --brown: #5b4038;
+            --brown-light: #76584d;
+            --cream: #f8f4ed;
+            --sand: #eadbd0;
+            --white: #fffdf9;
+            --text: #44352e;
+            --muted: #806b60;
+            --accent: #a16e55;
+        }
+
         * {
             margin: 0;
             padding: 0;
@@ -19,17 +30,33 @@
 
         body {
             font-family: Georgia, serif;
-            background-color: #f8f4ed;
-            color: #44352e;
-            line-height: 1.6;
+            background-color: var(--cream);
+            color: var(--text);
+            line-height: 1.7;
+        }
+
+        section {
+            padding: 50px 8%;
+            text-align: center;
+        }
+
+        h2 {
+            color: var(--brown);
+            font-size: 27px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: var(--muted);
+            margin-bottom: 30px;
         }
 
         /* ===== Header ===== */
         header {
-            background-color: #5b4038;
+            background-color: var(--brown);
             color: white;
             text-align: center;
-            padding: 25px;
+            padding: 25px 15px;
         }
 
         header h1 {
@@ -38,22 +65,24 @@
         }
 
         header p {
+            color: var(--sand);
             font-size: 14px;
-            color: #eadbd0;
         }
 
         /* ===== Navigation ===== */
         nav {
-            background-color: #76584d;
+            background-color: var(--brown-light);
             text-align: center;
             padding: 12px;
         }
 
         nav a {
+            display: inline-block;
             color: white;
             text-decoration: none;
-            margin: 0 15px;
+            margin: 4px 12px;
             font-size: 15px;
+            transition: 0.3s;
         }
 
         nav a:hover {
@@ -62,102 +91,38 @@
 
         /* ===== Welcome Section ===== */
         .welcome {
-            text-align: center;
-            padding: 55px 20px;
-            background-color: #eadbd0;
+            background-color: var(--sand);
+            padding: 60px 20px;
         }
 
         .welcome h2 {
             font-size: 30px;
-            margin-bottom: 12px;
         }
 
-        .welcome p {
-            max-width: 650px;
-            margin: auto;
-            font-size: 16px;
-        }
-
-        /* ===== Reading Journey ===== */
-        .journey-section {
-            background-color: #eadbd0;
-            padding: 50px 20px;
-            text-align: center;
-        }
-
-        .journey-section h2 {
-            font-size: 27px;
-            margin-bottom: 12px;
-        }
-
-        .journey-intro {
-            max-width: 750px;
-            margin: 0 auto 30px;
-            font-size: 16px;
-            line-height: 1.8;
-        }
-
-        .journey-cards {
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 20px;
-        }
-
-        .journey-card {
-            background-color: #fffdf9;
-            width: 220px;
-            padding: 25px 18px;
-            border-radius: 8px;
-        }
-
-        .journey-card h3 {
-            color: #5b4038;
-            margin-bottom: 8px;
-        }
-
-        .journey-card p {
-            color: #806b60;
-            font-size: 14px;
-        }
-
-        .journey-symbol {
-            font-size: 28px;
-            margin-bottom: 10px;
-        }
-
-        /* ===== About Section ===== */
-        .about {
-            background-color: #eadbd0;
-            text-align: center;
-            padding: 40px 20px;
-        }
-
-        .about h2 {
-            margin-bottom: 12px;
-        }
-
+        .welcome p,
         .about p {
             max-width: 650px;
             margin: auto;
         }
 
+        /* ===== Reading Journey ===== */
+        .journey-section {
+            background-color: var(--sand);
+            padding: 35px 20px 55px;
+        }
+
+        .journey-intro {
+            max-width: 750px;
+            margin: auto;
+        }
+
+        /* ===== About Section ===== */
+        .about {
+            background-color: var(--white);
+            padding: 40px 20px;
+        }
+
         /* ===== Book of the Month ===== */
-        .featured-section {
-            padding: 50px 8%;
-            text-align: center;
-        }
-
-        .featured-section h2 {
-            font-size: 27px;
-            margin-bottom: 8px;
-        }
-
-        .subtitle {
-            color: #806b60;
-            margin-bottom: 30px;
-        }
-
         .featured-card {
             display: flex;
             align-items: center;
@@ -168,7 +133,7 @@
             padding: 25px;
             background-color: white;
             border-radius: 10px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
             text-align: left;
         }
 
@@ -184,7 +149,7 @@
         }
 
         .featured-label {
-            color: #a16e55;
+            color: var(--accent);
             font-size: 13px;
             font-weight: bold;
             letter-spacing: 2px;
@@ -192,47 +157,39 @@
         }
 
         .featured-info h3 {
-            color: #5b4038;
+            color: var(--brown);
             font-size: 24px;
             margin: 10px 0 5px;
         }
 
-        .featured-info .author {
-            color: #806b60;
-            margin-bottom: 12px;
+        .author {
+            color: var(--muted);
             font-style: italic;
+            margin-bottom: 10px;
         }
 
-        /* ===== Bookshelf Section ===== */
-        .books-section {
-            padding: 45px 8%;
-            text-align: center;
-        }
-
-        .books-section h2 {
-            font-size: 27px;
-            margin-bottom: 8px;
+        /* ===== Bookshelf ===== */
+        .book {
+            background-color: var(--white);
+            width: 250px;
+            padding: 22px;
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+            transition: 0.3s;
         }
 
         .books {
             display: flex;
             justify-content: center;
             flex-wrap: wrap;
-            gap: 25px;
-        }
-
-        .book {
-            background-color: white;
-            width: 250px;
-            padding: 15px;
-            border-radius: 8px;
-            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
-            transition: 0.3s;
+            gap: 22px;
         }
 
         .book:hover {
             transform: translateY(-5px);
-            box-shadow: 0 7px 18px rgba(0,0,0,0.13);
+            box-shadow: 0 7px 18px rgba(0, 0, 0, 0.13);
         }
 
         .book img {
@@ -243,8 +200,8 @@
         }
 
         .book h3 {
-            margin: 12px 0 5px;
-            color: #5b4038;
+            color: var(--brown);
+            margin: 12px 0 8px;
         }
 
         .book p {
@@ -253,115 +210,60 @@
         }
 
         .genre {
-            color: #a16e55;
-            font-size: 13px;
+            color: var(--accent) !important;
+            font-size: 13px !important;
             font-weight: bold;
             margin-bottom: 8px;
         }
 
-        /* ===== Book Ratings ===== */
-        .ratings-section {
-            padding: 50px 8%;
-            background-color: #eadbd0;
-            text-align: center;
-        }
-
-        .ratings-section h2 {
-            font-size: 27px;
-            margin-bottom: 8px;
-        }
-
-        .ratings {
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 20px;
-        }
-
-        .rating-card {
-            background-color: #fffdf9;
-            padding: 22px;
-            width: 250px;
-            border-radius: 8px;
-            box-shadow: 0 3px 10px rgba(0,0,0,0.07);
-        }
-
-        .rating-card h3 {
-            color: #5b4038;
-            font-size: 17px;
-            margin-bottom: 8px;
-        }
-
-        .stars {
-            color: #b47b43;
-            font-size: 23px;
-            letter-spacing: 3px;
-            margin-bottom: 8px;
-        }
-
-        .rating-card p {
-            color: #806b60;
-            font-size: 13px;
-        }
-
-        /* ===== Reading Note ===== */
+        /* ===== Reading Reminder ===== */
         .reading-note {
-            text-align: center;
+            background-color: var(--white);
             padding: 45px 20px;
-            background-color: #fffdf9;
         }
 
         .reading-note h2 {
-            color: #5b4038;
             font-size: 25px;
-            margin-bottom: 12px;
         }
 
         .reading-note p {
             max-width: 600px;
             margin: auto;
-            color: #76584d;
+            color: var(--brown-light);
             font-style: italic;
         }
 
-        /* ===== Quote Section ===== */
+        /* ===== Quote ===== */
         .quote {
-            text-align: center;
             padding: 40px 20px;
+            text-align: center;
         }
 
         .quote p {
             font-style: italic;
             font-size: 20px;
-            color: #76584d;
+            color: var(--brown-light);
         }
 
         /* ===== Footer ===== */
         footer {
-            background-color: #5b4038;
+            background-color: var(--brown);
             color: white;
             text-align: center;
             padding: 18px;
             font-size: 13px;
         }
 
-        /* ===== Small Screens ===== */
-        @media (max-width: 600px) {
+        /* ===== Responsive Design ===== */
+        @media (max-width: 700px) {
+
+            section {
+                padding: 40px 20px;
+            }
 
             nav a {
-                margin: 0 7px;
+                margin: 4px 7px;
                 font-size: 13px;
-                display: inline-block;
-                padding: 4px 0;
-            }
-
-            .welcome h2 {
-                font-size: 25px;
-            }
-
-            .book {
-                width: 100%;
-                max-width: 300px;
             }
 
             .featured-card {
@@ -374,14 +276,13 @@
                 height: 250px;
             }
 
-            .featured-info h3 {
-                font-size: 21px;
-            }
-
-            .rating-card,
-            .journey-card {
+            .book {
                 width: 100%;
                 max-width: 320px;
+            }
+
+            .welcome h2 {
+                font-size: 25px;
             }
         }
 
@@ -393,7 +294,7 @@
     <!-- ===== Header ===== -->
     <header>
         <h1>Between the Pages</h1>
-        <p>For the Love of Books and everything in between.</p>
+        <p>For the Love of Books and Everything in Between.</p>
     </header>
 
     <!-- ===== Navigation ===== -->
@@ -403,7 +304,6 @@
         <a href="#about">About</a>
         <a href="#featured">Book of the Month</a>
         <a href="#books">My Bookshelf</a>
-        <a href="#ratings">My Ratings</a>
         <a href="#contact">Contact</a>
     </nav>
 
@@ -413,9 +313,9 @@
         <h2>Welcome, Fellow Reader!</h2>
 
         <p>
-            Some stories stay with us long after the final page.<br>
-            This is a collection of novels I've loved, stories I've discovered
-            and books I think deserve a place on your shelf!
+            Some stories stay with us long after the final page.
+            This is a collection of novels I've loved, stories I've
+            discovered and books I think deserve a place on your shelf!
         </p>
 
     </section>
@@ -426,62 +326,14 @@
         <h2>My Reading Journey</h2>
 
         <p class="journey-intro">
-            It began with a simple love for stories, but over time, reading
-            became something much deeper to me. It became my little escape,
-            a quiet place where I could step away from the noise of everyday
-            life and lose myself in worlds beyond my own. I love the way a
-            story can make you feel connected to people who exist only on its
-            pages, how certain characters begin to feel familiar, and how
-            some words stay with you long after the book is closed. There's
-            something special about discovering different lives, perspectives
-            and emotions through a story. And of course, there's the occasional
-            promise of <em>just one more chapter</em> that somehow turns into
-            an entire night.
+            What started as a love for stories has grown into something
+            I genuinely treasure. Reading gives me a chance to slow down,
+            explore different perspectives and experience worlds beyond
+            my own. I love discovering characters that feel familiar
+            and stories that leave me thinking long after I've finished
+            reading. And sometimes, one more chapter is all it takes
+            to lose track of time.
         </p>
-
-        <div class="journey-cards">
-
-            <div class="journey-card">
-
-                <div class="journey-symbol">♡</div>
-
-                <h3>Favourite Genres</h3>
-
-                <p>
-                    Literary fiction, classic literature, historical fiction
-                    and stories that make me think.
-                </p>
-
-            </div>
-
-            <div class="journey-card">
-
-                <div class="journey-symbol">✧</div>
-
-                <h3>My Reading Goals</h3>
-
-                <p>
-                    Discover new authors, explore unfamiliar genres
-                    and make more time for reading.
-                </p>
-
-            </div>
-
-            <div class="journey-card">
-
-                <div class="journey-symbol">❀</div>
-
-                <h3>What Reading Means to Me</h3>
-
-                <p>
-                    Reading is my way of slowing down, getting lost in
-                    another world and discovering little pieces of life
-                    through stories.
-                </p>
-
-            </div>
-
-        </div>
 
     </section>
 
@@ -491,9 +343,11 @@
         <h2>About This Book Club</h2>
 
         <p>
-            Between the Pages is my personal reading space. It is where I
-            collect stories I enjoy, share what they are about and encourage
-            other readers to explore the wonderful world of books.
+            Between the Pages is a space for sharing book discoveries,
+            exploring different genres and celebrating the stories
+            that bring readers together. Whether you're a lifelong
+            reader or just getting started, there's always another
+            story waiting to be discovered.
         </p>
 
     </section>
@@ -520,8 +374,9 @@
 
                 <p>
                     A powerful story of friendship, sacrifice and resilience.
-                    This unforgettable novel reminds us of the strength of
-                    human connection even in the most difficult circumstances.
+                    This unforgettable novel explores the strength of human
+                    connection and the bonds that can grow even in the
+                    most difficult circumstances.
                 </p>
 
             </div>
@@ -546,15 +401,15 @@
 
                 <h3>Tomorrow I Become a Woman</h3>
 
-                <p class="author">By Aiwanose Odafen.</p>
+                <p class="author">By Aiwanose Odafen</p>
 
                 <p class="genre">Literary Fiction</p>
 
                 <p>
-                    A moving story set in Nigeria, following Obianuju (Uju)
-                    as she navigates marriage, family expectations and the
-                    challenges faced by women in a traditional society.
-                    Through friendship, love and difficult experiences,
+                    Set in Nigeria, this novel follows Obianuju (Uju)
+                    as she navigates marriage, family expectations
+                    and the challenges faced by women in a traditional
+                    society. Through friendship and difficult experiences,
                     she learns to find her own voice and strength.
                 </p>
 
@@ -567,16 +422,16 @@
 
                 <h3>A Thousand Splendid Suns</h3>
 
-                <p class="author">By Khaled Hosseini.</p>
+                <p class="author">By Khaled Hosseini</p>
 
                 <p class="genre">Historical Fiction</p>
 
                 <p>
-                    A moving story of two Afghan women, Mariam and Laila,
-                    whose lives become intertwined through hardship, loss
-                    and war. Despite their difficult circumstances, an
-                    unexpected friendship grows between them, revealing
-                    the strength of love, sacrifice and the human spirit.
+                    The lives of two Afghan women, Mariam and Laila,
+                    become intertwined through hardship, loss and war.
+                    An unexpected friendship grows between them,
+                    revealing the strength of love, sacrifice
+                    and human connection.
                 </p>
 
             </div>
@@ -588,18 +443,16 @@
 
                 <h3>The Seven Year Slip</h3>
 
-                <p class="author">By Ashley Poston.</p>
+                <p class="author">By Ashley Poston</p>
 
                 <p class="genre">Contemporary Romance | Magical Realism</p>
 
                 <p>
-                    Clementine is trying to move forward with her life when
-                    she discovers something unusual about her late aunt's
-                    apartment: it connects two different points in time,
-                    seven years apart. When she meets a charming stranger
-                    living in the past, an unexpected love story begins.
-                    A beautiful tale of love, grief, healing and the
-                    importance of timing.
+                    Clementine discovers something unusual about her
+                    late aunt's apartment: it connects two different
+                    points in time, seven years apart. When she meets
+                    a stranger living in the past, an unexpected story
+                    about love and timing begins.
                 </p>
 
             </div>
@@ -608,50 +461,7 @@
 
     </section>
 
-    <!-- ===== My Book Ratings ===== -->
-    <section class="ratings-section" id="ratings">
-
-        <h2>My Book Ratings</h2>
-
-        <p class="subtitle">A little rating for every reading experience.</p>
-
-        <div class="ratings">
-
-            <div class="rating-card">
-
-                <h3>Tomorrow I Become a Woman</h3>
-
-                <div class="stars">★★★★★</div>
-
-                <p>A powerful and thought-provoking read.</p>
-
-            </div>
-
-            <div class="rating-card">
-
-                <h3>A Thousand Splendid Suns</h3>
-
-                <div class="stars">★★★★★</div>
-
-                <p>A deeply moving and unforgettable story.</p>
-
-            </div>
-
-            <div class="rating-card">
-
-                <h3>The Seven Year Slip</h3>
-
-                <div class="stars">★★★★☆</div>
-
-                <p>A beautiful story about love and timing.</p>
-
-            </div>
-
-        </div>
-
-    </section>
-
-    <!-- ===== A Little Reminder for Readers ===== -->
+    <!-- ===== Reading Reminder ===== -->
     <section class="reading-note">
 
         <h2>A Little Reminder for Readers</h2>
@@ -664,11 +474,10 @@
 
     </section>
 
-    <!-- ===== George R.R. Martin Quote ===== -->
+    <!-- ===== Quote ===== -->
     <section class="quote">
 
         <p>"A reader lives a thousand lives before they die."</p>
-
         <p>— George R.R. Martin</p>
 
     </section>
