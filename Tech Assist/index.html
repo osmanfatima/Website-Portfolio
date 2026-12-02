@@ -1,1154 +1,528 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>TechAssist | IT Support Solutions</title>
-
-    <style>
-
-        /* ===== BASIC RESET ===== */
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: Arial, sans-serif;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            background: #f4f7fb;
-            color: #202b3c;
-            line-height: 1.6;
-        }
-
-        a {
-            text-decoration: none;
-        }
-
-        /* ===== HEADER ===== */
-
-        header {
-            background: #10243e;
-            color: white;
-            padding: 20px 8%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-        }
-
-        header h2 {
-            color: #45c4d8;
-            font-size: 25px;
-        }
-
-        nav {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 25px;
-        }
-
-        nav a {
-            color: white;
-            font-size: 14px;
-            transition: 0.3s;
-        }
-
-        nav a:hover {
-            color: #45c4d8;
-        }
-
-        /* ===== HERO SECTION ===== */
-
-        .hero {
-            background: linear-gradient(135deg, #10243e, #183e60);
-            color: white;
-            padding: 100px 8%;
-            text-align: center;
-        }
-
-        .hero-label {
-            color: #45c4d8;
-            font-size: 13px;
-            font-weight: bold;
-            letter-spacing: 2px;
-            margin-bottom: 18px;
-        }
-
-        .hero h1 {
-            font-size: 46px;
-            line-height: 1.2;
-            margin-bottom: 22px;
-        }
-
-        .hero h1 span {
-            color: #45c4d8;
-        }
-
-        .hero p {
-            color: #cbd6e4;
-            max-width: 650px;
-            margin: 0 auto 30px;
-            line-height: 1.8;
-        }
-
-        .btn {
-            background: #45c4d8;
-            color: #10243e;
-            padding: 14px 27px;
-            border-radius: 5px;
-            font-weight: bold;
-            display: inline-block;
-            transition: 0.3s;
-        }
-
-        .btn:hover {
-            background: white;
-            transform: translateY(-3px);
-        }
-
-        .btn-outline {
-            border: 1px solid #45c4d8;
-            color: white;
-            padding: 13px 27px;
-            border-radius: 5px;
-            display: inline-block;
-            margin-left: 10px;
-            transition: 0.3s;
-        }
-
-        .btn-outline:hover {
-            background: #45c4d8;
-            color: #10243e;
-        }
-
-        /* ===== GENERAL SECTIONS ===== */
-
-        .section {
-            padding: 75px 8%;
-            text-align: center;
-        }
-
-        .section h2 {
-            color: #10243e;
-            font-size: 30px;
-            margin-bottom: 12px;
-        }
-
-        .section-intro {
-            color: #687789;
-            max-width: 650px;
-            margin: 0 auto 40px;
-            font-size: 15px;
-        }
-
-        .section-label {
-            color: #168da5;
-            font-size: 12px;
-            font-weight: bold;
-            letter-spacing: 2px;
-            margin-bottom: 10px;
-        }
-
-        /* ===== SERVICES ===== */
-
-        .services {
-            display: flex;
-            justify-content: center;
-            gap: 22px;
-            flex-wrap: wrap;
-        }
-
-        .service-card {
-            background: white;
-            padding: 30px 25px;
-            width: 250px;
-            border-radius: 10px;
-            box-shadow: 0 3px 15px rgba(0,0,0,0.06);
-            transition: 0.3s;
-        }
-
-        .service-card:hover {
-            transform: translateY(-7px);
-            box-shadow: 0 8px 22px rgba(0,0,0,0.10);
-        }
-
-        .service-card h3 {
-            color: #168da5;
-            margin: 15px 0;
-        }
-
-        .service-card p {
-            color: #687789;
-            font-size: 14px;
-        }
-
-        .icon {
-            font-size: 38px;
-        }
-
-        /* ===== ABOUT SECTION ===== */
-
-        .about {
-            background: white;
-            padding: 75px 8%;
-        }
-
-        .about-content {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 50px;
-            max-width: 1100px;
-            margin: auto;
-        }
-
-        .about-text {
-            flex: 1;
-            text-align: left;
-        }
-
-        .about-text h2 {
-            color: #10243e;
-            font-size: 30px;
-            margin-bottom: 18px;
-        }
-
-        .about-text p {
-            color: #687789;
-            margin-bottom: 15px;
-        }
-
-        .about-box {
-            flex: 1;
-            background: #e5f4f7;
-            padding: 40px;
-            border-radius: 12px;
-            text-align: center;
-        }
-
-        .about-box .icon {
-            font-size: 55px;
-            margin-bottom: 15px;
-        }
-
-        .about-box h3 {
-            color: #10243e;
-            margin-bottom: 12px;
-        }
-
-        .about-box p {
-            color: #536477;
-        }
-
-        /* ===== WHY CHOOSE US ===== */
-
-        .why-us {
-            background: #f4f7fb;
-        }
-
-        .reasons {
-            display: flex;
-            justify-content: center;
-            gap: 22px;
-            flex-wrap: wrap;
-        }
-
-        .reason-card {
-            background: white;
-            width: 230px;
-            padding: 28px 22px;
-            border-radius: 10px;
-            box-shadow: 0 3px 12px rgba(0,0,0,0.05);
-        }
-
-        .reason-card h3 {
-            color: #168da5;
-            margin: 15px 0;
-        }
-
-        .reason-card p {
-            color: #687789;
-            font-size: 14px;
-        }
-
-        /* ===== HOW IT WORKS ===== */
-
-        .process {
-            background: #e5f4f7;
-        }
-
-        .steps {
-            display: flex;
-            justify-content: center;
-            gap: 25px;
-            flex-wrap: wrap;
-        }
-
-        .step {
-            background: white;
-            width: 230px;
-            padding: 28px 22px;
-            border-radius: 10px;
-        }
-
-        .step-number {
-            background: #10243e;
-            color: #45c4d8;
-            width: 45px;
-            height: 45px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto 18px;
-            font-weight: bold;
-        }
-
-        .step h3 {
-            color: #10243e;
-            margin-bottom: 12px;
-        }
-
-        .step p {
-            color: #687789;
-            font-size: 14px;
-        }
-
-        /* ===== FAQ SECTION ===== */
-
-        .faq {
-            background: white;
-        }
-
-        .faq-container {
-            max-width: 750px;
-            margin: auto;
-            text-align: left;
-        }
-
-        .faq-item {
-            background: #f4f7fb;
-            margin-bottom: 15px;
-            border-radius: 8px;
-            padding: 20px;
-        }
-
-        .faq-item summary {
-            color: #10243e;
-            font-weight: bold;
-            cursor: pointer;
-        }
-
-        .faq-item p {
-            color: #687789;
-            margin-top: 15px;
-            font-size: 14px;
-        }
-
-        /* ===== CONTACT SECTION ===== */
-
-        .contact {
-            background: #e5f4f7;
-            padding: 75px 8%;
-        }
-
-        .contact-content {
-            display: flex;
-            justify-content: center;
-            align-items: flex-start;
-            gap: 40px;
-            max-width: 1100px;
-            margin: auto;
-            flex-wrap: wrap;
-        }
-
-        .contact-info {
-            flex: 1;
-            min-width: 260px;
-            text-align: left;
-        }
-
-        .contact-info h2 {
-            color: #10243e;
-            margin-bottom: 15px;
-        }
-
-        .contact-info > p {
-            color: #536477;
-            margin-bottom: 25px;
-        }
-
-        .contact-card {
-            margin-bottom: 20px;
-        }
-
-        .contact-card h3 {
-            color: #168da5;
-            font-size: 16px;
-        }
-
-        .contact-card p {
-            color: #536477;
-            font-size: 14px;
-        }
-
-        .contact-form {
-            background: white;
-            padding: 30px;
-            border-radius: 10px;
-            flex: 1;
-            min-width: 280px;
-            box-shadow: 0 3px 15px rgba(0,0,0,0.05);
-        }
-
-        .contact-form h3 {
-            color: #10243e;
-            margin-bottom: 20px;
-        }
-
-        .contact-form label {
-            display: block;
-            color: #536477;
-            font-size: 14px;
-            margin-bottom: 6px;
-        }
-
-        .contact-form input,
-        .contact-form textarea {
-            width: 100%;
-            padding: 12px;
-            border: 1px solid #d5dee8;
-            border-radius: 5px;
-            margin-bottom: 18px;
-            outline: none;
-            font-size: 14px;
-        }
-
-        .contact-form input:focus,
-        .contact-form textarea:focus {
-            border-color: #45c4d8;
-        }
-
-        .contact-form textarea {
-            height: 120px;
-            resize: vertical;
-        }
-
-        .contact-form button {
-            background: #10243e;
-            color: white;
-            border: none;
-            padding: 13px 25px;
-            border-radius: 5px;
-            cursor: pointer;
-            font-weight: bold;
-            transition: 0.3s;
-        }
-
-        .contact-form button:hover {
-            background: #168da5;
-        }
-
-        /* ===== FOOTER ===== */
-
-        footer {
-            background: #10243e;
-            color: white;
-            padding: 35px 8% 20px;
-        }
-
-        .footer-content {
-            display: flex;
-            justify-content: space-between;
-            gap: 30px;
-            flex-wrap: wrap;
-            margin-bottom: 25px;
-        }
-
-        .footer-about {
-            max-width: 350px;
-        }
-
-        .footer-about h2 {
-            color: #45c4d8;
-            margin-bottom: 12px;
-        }
-
-        .footer-about p {
-            color: #cbd6e4;
-            font-size: 14px;
-        }
-
-        .footer-links h3 {
-            margin-bottom: 12px;
-        }
-
-        .footer-links a {
-            display: block;
-            color: #cbd6e4;
-            font-size: 14px;
-            margin-bottom: 8px;
-        }
-
-        .footer-links a:hover {
-            color: #45c4d8;
-        }
-
-        .copyright {
-            border-top: 1px solid #344a62;
-            padding-top: 20px;
-            text-align: center;
-            color: #cbd6e4;
-            font-size: 13px;
-        }
-
-        /* ===== RESPONSIVE DESIGN ===== */
-
-        @media (max-width: 768px) {
-
-            header {
-                flex-direction: column;
-                gap: 18px;
-            }
-
-            nav {
-                justify-content: center;
-                gap: 15px;
-            }
-
-            .hero {
-                padding: 75px 6%;
-            }
-
-            .hero h1 {
-                font-size: 34px;
-            }
-
-            .about-content {
-                flex-direction: column;
-            }
-
-            .about-text {
-                text-align: center;
-            }
-
-            .btn-outline {
-                margin: 12px 0 0;
-            }
-
-            .contact-content {
-                flex-direction: column;
-            }
-
-            .contact-info,
-            .contact-form {
-                width: 100%;
-            }
-
-            .footer-content {
-                flex-direction: column;
-            }
-        }
-
-        @media (max-width: 480px) {
-
-            .hero h1 {
-                font-size: 29px;
-            }
-
-            .section h2 {
-                font-size: 25px;
-            }
-
-            nav a {
-                font-size: 13px;
-            }
-
-            .service-card,
-            .reason-card,
-            .step {
-                width: 100%;
-            }
-
-        }
-
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TechAssist | IT Support Solutions</title>
+
+<style>
+/* ===== BASIC RESET ===== */
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
+html { scroll-behavior: smooth; }
+body { background: #f4f7fb; color: #202b3c; line-height: 1.6; }
+a { text-decoration: none; }
+
+/* ===== SHARED STYLES (used in many places) ===== */
+
+/* same padding */
+.section, .about, .contact { padding: 75px 8%; }
+
+/* same teal colour */
+header h2, .footer-about h2, .hero-label, .hero h1 span,
+nav a:hover, .footer-links a:hover { color: #45c4d8; }
+
+/* same dark blue background */
+header, footer { background: #10243e; color: white; }
+.process .step-number { background: #10243e; }
+
+/* same light grey-blue text */
+.hero p, .footer-about p, .footer-links a, .copyright { color: #cbd6e4; }
+
+/* same grey text */
+.section-intro, .about-text p, .service-card p,
+.reason-card p, .step p, .faq-item p { color: #687789; }
+
+/* same slate text */
+.about-box p, .contact-info > p, .contact-card p, .contact-form label { color: #536477; }
+
+/* same dark blue headings */
+.section h2, .about-text h2, .contact h2, .step h3,
+.about-box h3, .contact-form h3, .faq-item summary { color: #10243e; }
+
+/* same teal-dark headings */
+.service-card h3, .reason-card h3, .contact-card h3, .section-label { color: #168da5; }
+
+/* same card look */
+.service-card, .reason-card, .step { background: white; border-radius: 10px; }
+
+/* same flex rows of cards */
+.services, .reasons, .steps { display: flex; justify-content: center; flex-wrap: wrap; gap: 22px; }
+
+/* same light backgrounds */
+.about, .faq { background: white; }
+.process, .contact, .about-box { background: #e5f4f7; }
+
+/* same label style */
+.hero-label, .section-label { font-weight: bold; letter-spacing: 2px; }
+
+/* same small text */
+.service-card p, .reason-card p, .step p, .faq-item p,
+.footer-about p, .footer-links a { font-size: 14px; }
+
+/* same buttons shape */
+.btn, .btn-outline { border-radius: 5px; display: inline-block; transition: 0.3s; }
+
+/* same centred max-width boxes */
+.about-content, .contact-content { max-width: 1100px; margin: auto; }
+
+/* ===== HEADER ===== */
+header {
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+header h2 { font-size: 25px; }
+nav { display: flex; flex-wrap: wrap; gap: 25px; }
+nav a { color: white; font-size: 14px; transition: 0.3s; }
+
+/* ===== HERO ===== */
+.hero {
+    background: linear-gradient(135deg, #10243e, #183e60);
+    color: white;
+    padding: 100px 8%;
+    text-align: center;
+}
+.hero-label { font-size: 13px; margin-bottom: 18px; }
+.hero h1 { font-size: 46px; line-height: 1.2; margin-bottom: 22px; }
+.hero p { max-width: 650px; margin: 0 auto 30px; line-height: 1.8; }
+
+.btn { background: #45c4d8; color: #10243e; padding: 14px 27px; font-weight: bold; }
+.btn:hover { background: white; transform: translateY(-3px); }
+.btn-outline { border: 1px solid #45c4d8; color: white; padding: 13px 27px; margin-left: 10px; }
+.btn-outline:hover { background: #45c4d8; color: #10243e; }
+
+/* ===== GENERAL SECTIONS ===== */
+.section { text-align: center; }
+.section h2 { font-size: 30px; margin-bottom: 12px; }
+.section-intro { max-width: 650px; margin: 0 auto 40px; font-size: 15px; }
+.section-label { font-size: 12px; margin-bottom: 10px; }
+.icon { font-size: 38px; }
+
+/* ===== SERVICES ===== */
+.service-card {
+    padding: 30px 25px;
+    width: 250px;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.06);
+    transition: 0.3s;
+}
+.service-card:hover { transform: translateY(-7px); box-shadow: 0 8px 22px rgba(0,0,0,0.10); }
+.service-card h3, .reason-card h3 { margin: 15px 0; }
+
+/* ===== ABOUT ===== */
+.about-content { display: flex; justify-content: space-between; align-items: center; gap: 50px; }
+.about-text { flex: 1; text-align: left; }
+.about-text h2 { font-size: 30px; margin-bottom: 18px; }
+.about-text p { margin-bottom: 15px; }
+.about-box { flex: 1; padding: 40px; border-radius: 12px; text-align: center; }
+.about-box .icon { font-size: 55px; margin-bottom: 15px; }
+.about-box h3, .step h3 { margin-bottom: 12px; }
+
+/* ===== WHY CHOOSE US ===== */
+.why-us { background: #f4f7fb; }
+.reason-card, .step { width: 230px; padding: 28px 22px; }
+.reason-card { box-shadow: 0 3px 12px rgba(0,0,0,0.05); }
+
+/* ===== HOW IT WORKS ===== */
+.steps { gap: 25px; }
+.step-number {
+    color: #45c4d8;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 18px;
+    font-weight: bold;
+}
+
+/* ===== FAQ ===== */
+.faq-container { max-width: 750px; margin: auto; text-align: left; }
+.faq-item { background: #f4f7fb; margin-bottom: 15px; border-radius: 8px; padding: 20px; }
+.faq-item summary { font-weight: bold; cursor: pointer; }
+.faq-item p { margin-top: 15px; }
+
+/* ===== CONTACT ===== */
+.contact-content {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 40px;
+    flex-wrap: wrap;
+}
+.contact > .section-label { text-align: center; }
+.contact h2 { margin-bottom: 15px; }
+.contact > h2 { text-align: center; margin-bottom: 12px; }
+
+.contact-info { flex: 1; min-width: 260px; text-align: left; }
+.contact-info > p { margin-bottom: 25px; }
+.contact-card { margin-bottom: 20px; }
+.contact-card h3 { font-size: 16px; }
+.contact-card p { font-size: 14px; }
+
+.contact-form {
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    flex: 1;
+    min-width: 280px;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.05);
+}
+.contact-form h3 { margin-bottom: 20px; }
+.contact-form label { display: block; font-size: 14px; margin-bottom: 6px; }
+.contact-form input, .contact-form textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #d5dee8;
+    border-radius: 5px;
+    margin-bottom: 18px;
+    outline: none;
+    font-size: 14px;
+}
+.contact-form input:focus, .contact-form textarea:focus { border-color: #45c4d8; }
+.contact-form textarea { height: 120px; resize: vertical; }
+.contact-form button {
+    background: #10243e;
+    color: white;
+    border: none;
+    padding: 13px 25px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+.contact-form button:hover { background: #168da5; }
+
+/* ===== FOOTER ===== */
+footer { padding: 35px 8% 20px; }
+.footer-content { display: flex; justify-content: space-between; gap: 30px; flex-wrap: wrap; margin-bottom: 25px; }
+.footer-about { max-width: 350px; }
+.footer-about h2 { margin-bottom: 12px; }
+.footer-links h3 { margin-bottom: 12px; }
+.footer-links a { display: block; margin-bottom: 8px; }
+.copyright { border-top: 1px solid #344a62; padding-top: 20px; text-align: center; font-size: 13px; }
+
+/* ===== RESPONSIVE DESIGN ===== */
+@media (max-width: 768px) {
+    header { flex-direction: column; gap: 18px; }
+    nav { justify-content: center; gap: 15px; }
+    .hero { padding: 75px 6%; }
+    .hero h1 { font-size: 34px; }
+    .about-content, .contact-content, .footer-content { flex-direction: column; }
+    .about-text { text-align: center; }
+    .btn-outline { margin: 12px 0 0; }
+    .contact-info, .contact-form { width: 100%; }
+}
+
+@media (max-width: 480px) {
+    .hero h1 { font-size: 29px; }
+    .section h2 { font-size: 25px; }
+    nav a { font-size: 13px; }
+    .service-card, .reason-card, .step { width: 100%; }
+}
+</style>
 </head>
 
 <body>
 
-    <!-- ===== HEADER ===== -->
+<!-- ===== HEADER ===== -->
+<header>
+    <h2>TechAssist</h2>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#services">Services</a>
+        <a href="#about">About</a>
+        <a href="#why-us">Why Us</a>
+        <a href="#faq">FAQs</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
 
-    <header>
+<!-- ===== HERO ===== -->
+<section class="hero" id="home">
+    <p class="hero-label">YOUR TRUSTED TECHNOLOGY PARTNER</p>
+    <h1>Your Technology,<br><span>Our Support.</span></h1>
+    <p>
+        Technology should make life easier, not more complicated.
+        At TechAssist, we provide practical IT support solutions
+        to help individuals and businesses overcome everyday
+        technical challenges.
+    </p>
+    <a href="#services" class="btn">Explore Our Services</a>
+    <a href="#contact" class="btn-outline">Get In Touch</a>
+</section>
 
-        <h2>TechAssist</h2>
+<!-- ===== SERVICES ===== -->
+<section class="section" id="services">
+    <p class="section-label">WHAT WE OFFER</p>
+    <h2>Our IT Support Services</h2>
+    <p class="section-intro">
+        From computer troubleshooting to digital security,
+        we offer practical solutions to help you stay connected
+        and productive.
+    </p>
 
-        <nav>
-            <a href="#home">Home</a>
-            <a href="#services">Services</a>
-            <a href="#about">About</a>
-            <a href="#why-us">Why Us</a>
-            <a href="#faq">FAQs</a>
-            <a href="#contact">Contact</a>
-        </nav>
-
-    </header>
-
-
-    <!-- ===== HERO SECTION ===== -->
-
-    <section class="hero" id="home">
-
-        <p class="hero-label">YOUR TRUSTED TECHNOLOGY PARTNER</p>
-
-        <h1>Your Technology,<br>
-            <span>Our Support.</span>
-        </h1>
-
-        <p>
-            Technology should make life easier, not more complicated.
-            At TechAssist, we provide practical IT support solutions
-            to help individuals and businesses overcome everyday
-            technical challenges.
-        </p>
-
-        <a href="#services" class="btn">Explore Our Services</a>
-
-        <a href="#contact" class="btn-outline">Get In Touch</a>
-
-    </section>
-
-
-    <!-- ===== SERVICES SECTION ===== -->
-
-    <section class="section" id="services">
-
-        <p class="section-label">WHAT WE OFFER</p>
-
-        <h2>Our IT Support Services</h2>
-
-        <p class="section-intro">
-            From computer troubleshooting to digital security,
-            we offer practical solutions to help you stay connected
-            and productive.
-        </p>
-
-        <div class="services">
-
-            <div class="service-card">
-
-                <div class="icon">💻</div>
-
-                <h3>Computer Support</h3>
-
-                <p>
-                    Assistance with computer errors, hardware issues,
-                    software installation and general troubleshooting.
-                </p>
-
-            </div>
-
-
-            <div class="service-card">
-
-                <div class="icon">🌐</div>
-
-                <h3>Network Support</h3>
-
-                <p>
-                    Help with internet connectivity, Wi-Fi configuration,
-                    network troubleshooting and connectivity issues.
-                </p>
-
-            </div>
-
-
-            <div class="service-card">
-
-                <div class="icon">🔒</div>
-
-                <h3>Cybersecurity</h3>
-
-                <p>
-                    Guidance on online safety, password protection,
-                    security awareness and protecting digital information.
-                </p>
-
-            </div>
-
-
-            <div class="service-card">
-
-                <div class="icon">🛠️</div>
-
-                <h3>Software Support</h3>
-
-                <p>
-                    Assistance with application errors, software updates,
-                    installations and common program-related problems.
-                </p>
-
-            </div>
-
+    <div class="services">
+        <div class="service-card">
+            <div class="icon">💻</div>
+            <h3>Computer Support</h3>
+            <p>Assistance with computer errors, hardware issues, software installation and general troubleshooting.</p>
         </div>
 
-    </section>
-
-
-    <!-- ===== ABOUT SECTION ===== -->
-
-    <section class="about" id="about">
-
-        <div class="about-content">
-
-            <div class="about-text">
-
-                <p class="section-label">GET TO KNOW US</p>
-
-                <h2>About TechAssist</h2>
-
-                <p>
-                    TechAssist is a technology support platform
-                    focused on making IT assistance easier to understand
-                    and access.
-                </p>
-
-                <p>
-                    We believe that technology should work for people.
-                    Whether it is a computer problem, a network issue
-                    or a software challenge, our goal is to make
-                    technical support more approachable.
-                </p>
-
-                <p>
-                    Through practical guidance and accessible
-                    technology solutions, we aim to help individuals
-                    and businesses navigate their digital needs
-                    with greater confidence.
-                </p>
-
-            </div>
-
-
-            <div class="about-box">
-
-                <div class="icon">🚀</div>
-
-                <h3>Our Mission</h3>
-
-                <p>
-                    To simplify technology through accessible,
-                    reliable and practical IT support solutions
-                    that help people work smarter and stay connected.
-                </p>
-
-            </div>
-
+        <div class="service-card">
+            <div class="icon">🌐</div>
+            <h3>Network Support</h3>
+            <p>Help with internet connectivity, Wi-Fi configuration, network troubleshooting and connectivity issues.</p>
         </div>
 
-    </section>
-
-
-    <!-- ===== WHY CHOOSE US ===== -->
-
-    <section class="section why-us" id="why-us">
-
-        <p class="section-label">THE TECHASSIST DIFFERENCE</p>
-
-        <h2>Why Choose TechAssist?</h2>
-
-        <p class="section-intro">
-            We believe that good technology support should be
-            understandable, accessible and focused on your needs.
-        </p>
-
-        <div class="reasons">
-
-            <div class="reason-card">
-
-                <div class="icon">⚡</div>
-
-                <h3>Practical Solutions</h3>
-
-                <p>
-                    We focus on straightforward solutions
-                    to common technology challenges.
-                </p>
-
-            </div>
-
-
-            <div class="reason-card">
-
-                <div class="icon">🤝</div>
-
-                <h3>User-Focused Support</h3>
-
-                <p>
-                    We believe in understanding the problem
-                    before recommending a solution.
-                </p>
-
-            </div>
-
-
-            <div class="reason-card">
-
-                <div class="icon">🔐</div>
-
-                <h3>Security Awareness</h3>
-
-                <p>
-                    We encourage safer digital practices
-                    and responsible technology use.
-                </p>
-
-            </div>
-
-
-            <div class="reason-card">
-
-                <div class="icon">💡</div>
-
-                <h3>Simple Guidance</h3>
-
-                <p>
-                    We make technical concepts easier
-                    to understand for everyday users.
-                </p>
-
-            </div>
-
+        <div class="service-card">
+            <div class="icon">🔒</div>
+            <h3>Cybersecurity</h3>
+            <p>Guidance on online safety, password protection, security awareness and protecting digital information.</p>
         </div>
 
-    </section>
-
-
-    <!-- ===== HOW IT WORKS ===== -->
-
-    <section class="section process">
-
-        <p class="section-label">GETTING STARTED</p>
-
-        <h2>How It Works</h2>
-
-        <p class="section-intro">
-            Getting help with technology should be simple.
-            Here is how you can get started with TechAssist.
-        </p>
-
-        <div class="steps">
-
-            <div class="step">
-
-                <div class="step-number">01</div>
-
-                <h3>Identify Your Issue</h3>
-
-                <p>
-                    Tell us about the technical challenge
-                    you are experiencing.
-                </p>
-
-            </div>
-
-
-            <div class="step">
-
-                <div class="step-number">02</div>
-
-                <h3>Get In Touch</h3>
-
-                <p>
-                    Contact us with your question or
-                    support request.
-                </p>
-
-            </div>
-
-
-            <div class="step">
-
-                <div class="step-number">03</div>
-
-                <h3>Find a Solution</h3>
-
-                <p>
-                    Explore practical guidance and
-                    appropriate support for your issue.
-                </p>
-
-            </div>
-
+        <div class="service-card">
+            <div class="icon">🛠️</div>
+            <h3>Software Support</h3>
+            <p>Assistance with application errors, software updates, installations and common program-related problems.</p>
         </div>
-
-    </section>
-
-
-    <!-- ===== FAQ SECTION ===== -->
-
-    <section class="section faq" id="faq">
-
-        <p class="section-label">NEED MORE INFORMATION?</p>
-
-        <h2>Frequently Asked Questions</h2>
-
-        <p class="section-intro">
-            Find answers to some common questions about
-            our IT support services.
-        </p>
-
-        <div class="faq-container">
-
-            <details class="faq-item">
-
-                <summary>What services does TechAssist offer?</summary>
-
-                <p>
-                    TechAssist covers computer support, network support,
-                    cybersecurity awareness and software troubleshooting.
-                </p>
-
-            </details>
-
-
-            <details class="faq-item">
-
-                <summary>Can I get help with computer problems?</summary>
-
-                <p>
-                    Yes. Our computer support service covers common
-                    computer errors, hardware concerns, software
-                    installation and troubleshooting.
-                </p>
-
-            </details>
-
-
-            <details class="faq-item">
-
-                <summary>Do you provide network support?</summary>
-
-                <p>
-                    Yes. Our network support covers common connectivity
-                    problems, Wi-Fi issues and basic network configuration.
-                </p>
-
-            </details>
-
-
-            <details class="faq-item">
-
-                <summary>How can I request IT assistance?</summary>
-
-                <p>
-                    You can reach out through our contact section
-                    and describe the technical issue you are experiencing.
-                </p>
-
-            </details>
-
-
-            <details class="faq-item">
-
-                <summary>Who can use TechAssist services?</summary>
-
-                <p>
-                    Our platform is designed for individuals and
-                    businesses looking for guidance with everyday
-                    technology challenges.
-                </p>
-
-            </details>
-
-        </div>
-
-    </section>
-
-
-    <!-- ===== CONTACT SECTION ===== -->
-
-    <section class="contact" id="contact">
-
-        <p class="section-label" style="text-align:center;">
-            WE ARE HERE TO HELP
-        </p>
-
-        <h2 style="text-align:center; color:#10243e; margin-bottom:12px;">
-            Get In Touch
-        </h2>
-
-        <p class="section-intro">
-            Have a question or need assistance?
-            Send us a message and tell us how we can help.
-        </p>
-
-
-        <div class="contact-content">
-
-            <!-- CONTACT INFORMATION -->
-
-            <div class="contact-info">
-
-                <h2>Let's Talk Technology.</h2>
-
-                <p>
-                    Whether you have a question about our services
-                    or need guidance with a technical issue,
-                    we would love to hear from you.
-                </p>
-
-
-                <div class="contact-card">
-
-                    <h3>📧 Email Address</h3>
-
-                    <p>osmfatima522@gmail.com</p>
-
-                </div>
-
-
-                <div class="contact-card">
-
-                    <h3>📞 Phone Number</h3>
-
-                    <p>+254 796 686 394</p>
-
-                </div>
-
-
-                <div class="contact-card">
-
-                    <h3>📍 Location</h3>
-
-                    <p>Mombasa, Kenya</p>
-
-                </div>
-
-            </div>
-
-
-            <!-- CONTACT FORM -->
-
-            <form class="contact-form">
-
-                <h3>Send Us a Message</h3>
-
-                <label for="name">Your Name</label>
-
-                <input
-                    type="text"
-                    id="name"
-                    name="name"
-                    placeholder="Enter your name"
-                    required
-                >
-
-
-                <label for="email">Email Address</label>
-
-                <input
-                    type="email"
-                    id="email"
-                    name="email"
-                    placeholder="Enter your email"
-                    required
-                >
-
-
-                <label for="subject">Subject</label>
-
-                <input
-                    type="text"
-                    id="subject"
-                    name="subject"
-                    placeholder="What is your enquiry about?"
-                    required
-                >
-
-
-                <label for="message">Your Message</label>
-
-                <textarea
-                    id="message"
-                    name="message"
-                    placeholder="Tell us how we can help..."
-                    required
-                ></textarea>
-
-
-                <button type="submit">Send Message →</button>
-
-            </form>
-
-        </div>
-
-    </section>
-
-
-    <!-- ===== FOOTER ===== -->
-
-    <footer>
-
-        <div class="footer-content">
-
-            <div class="footer-about">
-
-                <h2>TechAssist</h2>
-
-                <p>
-                    Making technology easier to understand,
-                    access and use through practical IT support solutions.
-                </p>
-
-            </div>
-
-
-            <div class="footer-links">
-
-                <h3>Quick Links</h3>
-
-                <a href="#home">Home</a>
-                <a href="#services">Our Services</a>
-                <a href="#about">About Us</a>
-                <a href="#why-us">Why Choose Us</a>
-                <a href="#contact">Contact</a>
-
-            </div>
-
-
-            <div class="footer-links">
-
-                <h3>Our Services</h3>
-
-                <a href="#services">Computer Support</a>
-                <a href="#services">Network Support</a>
-                <a href="#services">Cybersecurity</a>
-                <a href="#services">Software Support</a>
-
-            </div>
-
-        </div>
-
-
-        <div class="copyright">
-
+    </div>
+</section>
+
+<!-- ===== ABOUT ===== -->
+<section class="about" id="about">
+    <div class="about-content">
+        <div class="about-text">
+            <p class="section-label">GET TO KNOW US</p>
+            <h2>About TechAssist</h2>
             <p>
-                &copy; 2026 TechAssist. All Rights Reserved.
+                TechAssist is a technology support platform
+                focused on making IT assistance easier to understand
+                and access.
+            </p>
+            <p>
+                We believe that technology should work for people.
+                Whether it is a computer problem, a network issue
+                or a software challenge, our goal is to make
+                technical support more approachable.
+            </p>
+            <p>
+                Through practical guidance and accessible
+                technology solutions, we aim to help individuals
+                and businesses navigate their digital needs
+                with greater confidence.
+            </p>
+        </div>
+
+        <div class="about-box">
+            <div class="icon">🚀</div>
+            <h3>Our Mission</h3>
+            <p>
+                To simplify technology through accessible,
+                reliable and practical IT support solutions
+                that help people work smarter and stay connected.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- ===== WHY CHOOSE US ===== -->
+<section class="section why-us" id="why-us">
+    <p class="section-label">THE TECHASSIST DIFFERENCE</p>
+    <h2>Why Choose TechAssist?</h2>
+    <p class="section-intro">
+        We believe that good technology support should be
+        understandable, accessible and focused on your needs.
+    </p>
+
+    <div class="reasons">
+        <div class="reason-card">
+            <div class="icon">⚡</div>
+            <h3>Practical Solutions</h3>
+            <p>We focus on straightforward solutions to common technology challenges.</p>
+        </div>
+
+        <div class="reason-card">
+            <div class="icon">🤝</div>
+            <h3>User-Focused Support</h3>
+            <p>We believe in understanding the problem before recommending a solution.</p>
+        </div>
+
+        <div class="reason-card">
+            <div class="icon">🔐</div>
+            <h3>Security Awareness</h3>
+            <p>We encourage safer digital practices and responsible technology use.</p>
+        </div>
+
+        <div class="reason-card">
+            <div class="icon">💡</div>
+            <h3>Simple Guidance</h3>
+            <p>We make technical concepts easier to understand for everyday users.</p>
+        </div>
+    </div>
+</section>
+
+<!-- ===== HOW IT WORKS ===== -->
+<section class="section process">
+    <p class="section-label">GETTING STARTED</p>
+    <h2>How It Works</h2>
+    <p class="section-intro">
+        Getting help with technology should be simple.
+        Here is how you can get started with TechAssist.
+    </p>
+
+    <div class="steps">
+        <div class="step">
+            <div class="step-number">01</div>
+            <h3>Identify Your Issue</h3>
+            <p>Tell us about the technical challenge you are experiencing.</p>
+        </div>
+
+        <div class="step">
+            <div class="step-number">02</div>
+            <h3>Get In Touch</h3>
+            <p>Contact us with your question or support request.</p>
+        </div>
+
+        <div class="step">
+            <div class="step-number">03</div>
+            <h3>Find a Solution</h3>
+            <p>Explore practical guidance and appropriate support for your issue.</p>
+        </div>
+    </div>
+</section>
+
+<!-- ===== FAQ ===== -->
+<section class="section faq" id="faq">
+    <p class="section-label">NEED MORE INFORMATION?</p>
+    <h2>Frequently Asked Questions</h2>
+    <p class="section-intro">
+        Find answers to some common questions about
+        our IT support services.
+    </p>
+
+    <div class="faq-container">
+        <details class="faq-item">
+            <summary>What services does TechAssist offer?</summary>
+            <p>TechAssist covers computer support, network support, cybersecurity awareness and software troubleshooting.</p>
+        </details>
+
+        <details class="faq-item">
+            <summary>Can I get help with computer problems?</summary>
+            <p>Yes. Our computer support service covers common computer errors, hardware concerns, software installation and troubleshooting.</p>
+        </details>
+
+        <details class="faq-item">
+            <summary>Do you provide network support?</summary>
+            <p>Yes. Our network support covers common connectivity problems, Wi-Fi issues and basic network configuration.</p>
+        </details>
+
+        <details class="faq-item">
+            <summary>How can I request IT assistance?</summary>
+            <p>You can reach out through our contact section and describe the technical issue you are experiencing.</p>
+        </details>
+
+        <details class="faq-item">
+            <summary>Who can use TechAssist services?</summary>
+            <p>Our platform is designed for individuals and businesses looking for guidance with everyday technology challenges.</p>
+        </details>
+    </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section class="contact" id="contact">
+    <p class="section-label">WE ARE HERE TO HELP</p>
+    <h2>Get In Touch</h2>
+    <p class="section-intro">
+        Have a question or need assistance?
+        Send us a message and tell us how we can help.
+    </p>
+
+    <div class="contact-content">
+
+        <!-- Contact information -->
+        <div class="contact-info">
+            <h2>Let's Talk Technology.</h2>
+            <p>
+                Whether you have a question about our services
+                or need guidance with a technical issue,
+                we would love to hear from you.
             </p>
 
+            <div class="contact-card">
+                <h3>📧 Email Address</h3>
+                <p>osmfatima522@gmail.com</p>
+            </div>
+
+            <div class="contact-card">
+                <h3>📞 Phone Number</h3>
+                <p>+254 796 686 394</p>
+            </div>
+
+            <div class="contact-card">
+                <h3>📍 Location</h3>
+                <p>Mombasa, Kenya</p>
+            </div>
         </div>
 
-    </footer>
+        <!-- Contact form -->
+        <form class="contact-form">
+            <h3>Send Us a Message</h3>
+
+            <label for="name">Your Name</label>
+            <input type="text" id="name" name="name" placeholder="Enter your name" required>
+
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" placeholder="Enter your email" required>
+
+            <label for="subject">Subject</label>
+            <input type="text" id="subject" name="subject" placeholder="What is your enquiry about?" required>
+
+            <label for="message">Your Message</label>
+            <textarea id="message" name="message" placeholder="Tell us how we can help..." required></textarea>
+
+            <button type="submit">Send Message →</button>
+        </form>
+
+    </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+    <div class="footer-content">
+
+        <div class="footer-about">
+            <h2>TechAssist</h2>
+            <p>Making technology easier to understand, access and use through practical IT support solutions.</p>
+        </div>
+
+        <div class="footer-links">
+            <h3>Quick Links</h3>
+            <a href="#home">Home</a>
+            <a href="#services">Our Services</a>
+            <a href="#about">About Us</a>
+            <a href="#why-us">Why Choose Us</a>
+            <a href="#contact">Contact</a>
+        </div>
+
+        <div class="footer-links">
+            <h3>Our Services</h3>
+            <a href="#services">Computer Support</a>
+            <a href="#services">Network Support</a>
+            <a href="#services">Cybersecurity</a>
+            <a href="#services">Software Support</a>
+        </div>
+
+    </div>
+
+    <div class="copyright">
+        <p>&copy; 2026 TechAssist. All Rights Reserved.</p>
+    </div>
+</footer>
 
 </body>
 </html>
