@@ -4,13 +4,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="The personal portfolio of Fatima Abdirizak Osman, exploring the intersection of business, technology and creativity.">
+    <meta name="description"
+        content="The personal portfolio of Fatima Abdirizak Osman, exploring the intersection of business, technology and creativity.">
     <title>FatimaDev | Personal Portfolio</title>
 
     <!-- Fonts and icons -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700;800&family=Playfair+Display:wght@600;700&display=swap"
+        rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
     <style>
@@ -45,7 +48,8 @@
 
         html {
             scroll-behavior: smooth;
-            scroll-padding-top: 100px;   /* keeps headings from hiding under the navbar */
+            scroll-padding-top: 100px;
+            /* keeps headings from hiding under the navbar */
         }
 
         body {
@@ -55,16 +59,28 @@
             line-height: 1.7;
         }
 
-        a { text-decoration: none; color: inherit; }
-        ul { list-style: none; }
-        img { display: block; max-width: 100%; }
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            display: block;
+            max-width: 100%;
+        }
 
         .container {
             width: min(90%, 1150px);
             margin: 0 auto;
         }
 
-        section { padding: 90px 0; }
+        section {
+            padding: 90px 0;
+        }
 
         /* Section titles */
         .section-label {
@@ -87,7 +103,9 @@
             max-width: 600px;
         }
 
-        .section-header { margin-bottom: 45px; }
+        .section-header {
+            margin-bottom: 45px;
+        }
 
         /* =========================================
            3. REUSABLE PARTS (cards & buttons)
@@ -123,8 +141,13 @@
             border-color: var(--rose);
         }
 
-        .btn:hover { transform: translateY(-3px); }
-        .btn-primary:hover { background: var(--rose-light); }
+        .btn:hover {
+            transform: translateY(-3px);
+        }
+
+        .btn-primary:hover {
+            background: var(--rose-light);
+        }
 
         /* =========================================
            4. NAVIGATION
@@ -151,7 +174,9 @@
             font-weight: 800;
         }
 
-        .brand span { color: var(--rose); }
+        .brand span {
+            color: var(--rose);
+        }
 
         .nav-links {
             display: flex;
@@ -165,7 +190,9 @@
             font-weight: 600;
         }
 
-        .nav-links a:hover { color: var(--rose-light); }
+        .nav-links a:hover {
+            color: var(--rose-light);
+        }
 
         /* =========================================
            5. HERO
@@ -196,7 +223,10 @@
             margin-bottom: 25px;
         }
 
-        .hero-title span { color: var(--rose); display: block; }
+        .hero-title span {
+            color: var(--rose);
+            display: block;
+        }
 
         .hero-description {
             color: var(--muted);
@@ -205,15 +235,21 @@
             margin-bottom: 30px;
         }
 
-        .hero-content { text-align: center; }
-.hero-description { margin-left: auto; margin-right: auto; }
+        .hero-content {
+            text-align: center;
+        }
 
-.hero-buttons {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 14px;
-}
+        .hero-description {
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 14px;
+        }
 
         .hero-card h2 {
             font-family: var(--heading-font);
@@ -258,9 +294,17 @@
             gap: 35px;
         }
 
-        .about-story p { color: var(--muted); }
-        .about-story p + p { margin-top: 18px; }
-        .about-story strong { color: var(--rose-light); }
+        .about-story p {
+            color: var(--muted);
+        }
+
+        .about-story p+p {
+            margin-top: 18px;
+        }
+
+        .about-story strong {
+            color: var(--rose-light);
+        }
 
         .beyond-heading {
             font-family: var(--heading-font);
@@ -276,9 +320,19 @@
             gap: 16px;
         }
 
-        .beyond-card { padding: 22px; }
-        .beyond-card h3 { font-size: 1rem; margin: 12px 0 8px; }
-        .beyond-card p { color: var(--muted); font-size: 0.85rem; }
+        .beyond-card {
+            padding: 22px;
+        }
+
+        .beyond-card h3 {
+            font-size: 1rem;
+            margin: 12px 0 8px;
+        }
+
+        .beyond-card p {
+            color: var(--muted);
+            font-size: 0.85rem;
+        }
 
         /* Icons used in several places */
         .icon {
@@ -298,7 +352,9 @@
         }
 
         /* Skills */
-        .skill-card { border-top: 3px solid var(--rose); }
+        .skill-card {
+            border-top: 3px solid var(--rose);
+        }
 
         .skill-card h3 {
             font-size: 1.05rem;
@@ -327,7 +383,8 @@
 
         /* Projects */
         .project-card {
-            padding: 0;                 /* lets the image reach the card edges */
+            padding: 0;
+            /* lets the image reach the card edges */
             overflow: hidden;
             display: flex;
             flex-direction: column;
@@ -335,8 +392,9 @@
 
         .project-card img {
             width: 100%;
-            aspect-ratio: 16 / 10;
+            height: 220px;
             object-fit: cover;
+            display: block;
         }
 
         .project-content {
@@ -364,7 +422,8 @@
             color: var(--muted);
             font-size: 0.9rem;
             margin-bottom: 20px;
-            flex-grow: 1;          /* pushes tags and link to the bottom */
+            flex-grow: 1;
+            /* pushes tags and link to the bottom */
         }
 
         .project-tags {
@@ -389,12 +448,16 @@
             padding-top: 16px;
         }
 
-        .project-link:hover { color: var(--rose-light); }
+        .project-link:hover {
+            color: var(--rose-light);
+        }
 
         /* =========================================
            8. CONTACT
         ========================================= */
-        .contact { text-align: center; }
+        .contact {
+            text-align: center;
+        }
 
         .contact p {
             color: var(--muted);
@@ -410,9 +473,18 @@
             margin-bottom: 35px;
         }
 
-        .contact-details a { color: var(--muted); }
-        .contact-details a:hover { color: var(--rose-light); }
-        .contact-details i { color: var(--rose); margin-right: 8px; }
+        .contact-details a {
+            color: var(--muted);
+        }
+
+        .contact-details a:hover {
+            color: var(--rose-light);
+        }
+
+        .contact-details i {
+            color: var(--rose);
+            margin-right: 8px;
+        }
 
         /* =========================================
            9. FOOTER
@@ -423,55 +495,124 @@
             text-align: center;
         }
 
-        .footer-brand { font-family: var(--heading-font); font-size: 1.2rem; }
-        .footer-brand span { color: var(--rose); }
-        .footer-tagline { color: var(--rose-light); font-size: 0.85rem; margin: 4px 0 12px; }
-        .footer-copy { color: var(--muted); font-size: 0.8rem; }
+        .footer-brand {
+            font-family: var(--heading-font);
+            font-size: 1.2rem;
+        }
+
+        .footer-brand span {
+            color: var(--rose);
+        }
+
+        .footer-tagline {
+            color: var(--rose-light);
+            font-size: 0.85rem;
+            margin: 4px 0 12px;
+        }
+
+        .footer-copy {
+            color: var(--muted);
+            font-size: 0.8rem;
+        }
 
         /* =========================================
            10. MOBILE (one breakpoint is enough)
         ========================================= */
         @media (max-width: 800px) {
-            .hero-content { text-align: center; }
-    .hero-description { margin-left: auto; margin-right: auto; }
+            .hero-content {
+                text-align: center;
+            }
 
-    /* Less empty space */
-    section { padding: 45px 0; }
-    #home { padding-top: 20px; }
-    .section-header { margin-bottom: 28px; }
+            .hero-description {
+                margin-left: auto;
+                margin-right: auto;
+            }
 
-    /* One column layout */
-    .hero-grid,
-    .about-grid {
-        grid-template-columns: 1fr;
-        gap: 28px;
-    }
+            /* Less empty space */
+            section {
+                padding: 45px 0;
+            }
 
-    .beyond-grid { grid-template-columns: 1fr; }
+            #home {
+                padding-top: 20px;
+            }
 
-    /* Tidier navigation */
-    .nav-inner { min-height: auto; padding: 12px 0; gap: 8px; justify-content: center; }
-    .nav-links { justify-content: center; gap: 16px; }
-    .nav-links a { font-size: 0.82rem; }
+            .section-header {
+                margin-bottom: 28px;
+            }
 
-    /* Better text sizes */
-    .hero-title { font-size: 2.3rem; }
-    .hero-description { font-size: 0.95rem; }
-    .hero-card h2 { font-size: 1.5rem; }
-    .section-title { font-size: 1.8rem; }
+            /* One column layout */
+            .hero-grid,
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 28px;
+            }
 
-    /* Smaller cards and tighter spacing */
-    .card { padding: 22px; }
-    .project-card { padding: 0; }   /* keep this line AFTER the .card line */
-    .skills-grid,
-    .projects-grid { gap: 16px; }
+            .beyond-grid {
+                grid-template-columns: 1fr;
+            }
 
-    /* Full-width button */
-    .hero-buttons .btn { width: 100%; justify-content: center; }
+            /* Tidier navigation */
+            .nav-inner {
+                min-height: auto;
+                padding: 12px 0;
+                gap: 8px;
+                justify-content: center;
+            }
 
-    /* Contact details stacked neatly */
-    .contact-details { flex-direction: column; gap: 14px; }
-}
+            .nav-links {
+                justify-content: center;
+                gap: 16px;
+            }
+
+            .nav-links a {
+                font-size: 0.82rem;
+            }
+
+            /* Better text sizes */
+            .hero-title {
+                font-size: 2.3rem;
+            }
+
+            .hero-description {
+                font-size: 0.95rem;
+            }
+
+            .hero-card h2 {
+                font-size: 1.5rem;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            /* Smaller cards and tighter spacing */
+            .card {
+                padding: 22px;
+            }
+
+            .project-card {
+                padding: 0;
+            }
+
+            /* keep this line AFTER the .card line */
+            .skills-grid,
+            .projects-grid {
+                gap: 16px;
+            }
+
+            /* Full-width button */
+            .hero-buttons .btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            /* Contact details stacked neatly */
+            .contact-details {
+                flex-direction: column;
+                gap: 14px;
+            }
+        }
     </style>
 </head>
 
@@ -516,7 +657,8 @@
                     </p>
 
                     <div class="hero-buttons">
-                        <a href="#projects" class="btn btn-primary">Explore My Work <i class="fa-solid fa-arrow-right"></i></a>  
+                        <a href="#projects" class="btn btn-primary">Explore My Work <i
+                                class="fa-solid fa-arrow-right"></i></a>
                     </div>
                 </div>
 
@@ -551,8 +693,10 @@
 
                     <div class="card about-story">
                         <p>
-                            I have always been curious about the ways business and technology connect, and how their combination can make a difference.
-                            My background in <strong>Business and Information Technology</strong> has shaped my appreciation
+                            I have always been curious about the ways business and technology connect, and how their
+                            combination can make a difference.
+                            My background in <strong>Business and Information Technology</strong> has shaped my
+                            appreciation
                             for how the two fields come together to create meaningful solutions.
                         </p>
                         <p>
@@ -600,7 +744,8 @@
                     <span class="section-label">02 / My Toolkit</span>
                     <h2 class="section-title">Skills & Tech Stack.</h2>
                     <p class="section-description">
-                        A growing collection of technical skills, business knowledge and tools that support my learning and projects.
+                        A growing collection of technical skills, business knowledge and tools that support my learning
+                        and projects.
                     </p>
                 </div>
 
@@ -656,14 +801,15 @@
                     <span class="section-label">03 / Selected Work</span>
                     <h2 class="section-title">A Few Things I've Created.</h2>
                     <p class="section-description">
-                        A selection of projects where I put my ideas, creativity and developing technical skills into practice.
+                        A selection of projects where I put my ideas, creativity and developing technical skills into
+                        practice.
                     </p>
                 </div>
 
                 <div class="projects-grid">
 
                     <article class="card project-card">
-                        <img src="images/car-rental.jpeg" alt="Fatima's Motors car rental website">
+                        <img src="images/pexels-introspectivedsgn-7629194.jpg" alt="Fatima's Motors car rental website">
                         <div class="project-content">
                             <span class="project-category">Website Design</span>
                             <h3>Fatima's Motors</h3>
@@ -683,7 +829,7 @@
                     </article>
 
                     <article class="card project-card">
-                        <img src="images/book-club.jpeg" alt="Between the Pages book club website">
+                        <img src="images/pexels-sumcig-38323235.jpg" alt="Between the Pages book club website">
                         <div class="project-content">
                             <span class="project-category">Community Website</span>
                             <h3>Between the Pages</h3>
@@ -703,7 +849,8 @@
                     </article>
 
                     <article class="card project-card">
-                        <img src="images/tech-assist.jpeg" alt="TechAssist IT support website">
+                        <img src="images/WhatsApp Image 2026-12-02 at 9.08.20 AM.jpeg"
+                            alt="TechAssist IT support website">
                         <div class="project-content">
                             <span class="project-category">Technology Website</span>
                             <h3>TechAssist</h3>
@@ -739,9 +886,11 @@
                 </p>
 
                 <div class="contact-details">
-                    <a href="mailto:osmfatima522@gmail.com"><i class="fa-solid fa-envelope"></i>osmfatima522@gmail.com</a>
+                    <a href="mailto:osmfatima522@gmail.com"><i
+                            class="fa-solid fa-envelope"></i>osmfatima522@gmail.com</a>
                     <a href="tel:+254796683694"><i class="fa-solid fa-phone"></i>+254 796 683 694</a>
-                    <a href="https://github.com/osmanfatima" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i>GitHub</a>
+                    <a href="https://github.com/osmanfatima" target="_blank" rel="noopener noreferrer"><i
+                            class="fa-brands fa-github"></i>GitHub</a>
                 </div>
 
                 <a href="mailto:osmfatima522@gmail.com" class="btn btn-primary">
