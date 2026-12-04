@@ -4,24 +4,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <meta name="description"
         content="The personal portfolio of Fatima Abdirizak Osman, exploring the intersection of business, technology and creativity.">
+
     <title>FatimaDev | Personal Portfolio</title>
 
     <!-- Fonts and icons -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
     <link
         href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700;800&family=Playfair+Display:wght@600;700&display=swap"
         rel="stylesheet">
+
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
     <style>
-        /* =========================================
-           1. COLOURS & FONTS
-           Change a colour here and it updates
-           everywhere on the page.
-        ========================================= */
+        /* Colours and fonts */
+
         :root {
             --navy: #0d1220;
             --navy-card: #1d2940;
@@ -37,9 +38,8 @@
             --body-font: 'DM Sans', sans-serif;
         }
 
-        /* =========================================
-           2. BASIC SETUP
-        ========================================= */
+        /* Basic setup */
+
         * {
             margin: 0;
             padding: 0;
@@ -49,7 +49,6 @@
         html {
             scroll-behavior: smooth;
             scroll-padding-top: 100px;
-            /* keeps headings from hiding under the navbar */
         }
 
         body {
@@ -83,6 +82,7 @@
         }
 
         /* Section titles */
+
         .section-label {
             color: var(--champagne);
             font-size: 0.8rem;
@@ -107,9 +107,8 @@
             margin-bottom: 45px;
         }
 
-        /* =========================================
-           3. REUSABLE PARTS (cards & buttons)
-        ========================================= */
+        /* Reusable styles */
+
         .card {
             background: var(--navy-card);
             border: 1px solid var(--border);
@@ -149,9 +148,8 @@
             background: var(--rose-light);
         }
 
-        /* =========================================
-           4. NAVIGATION
-        ========================================= */
+        /* Navigation */
+
         .navbar {
             position: sticky;
             top: 0;
@@ -194,9 +192,8 @@
             color: var(--rose-light);
         }
 
-        /* =========================================
-           5. HERO
-        ========================================= */
+        /* Hero section */
+
         .hero-grid {
             display: grid;
             grid-template-columns: 1.2fr 0.8fr;
@@ -285,9 +282,8 @@
             text-align: center;
         }
 
-        /* =========================================
-           6. ABOUT
-        ========================================= */
+        /* About section */
+
         .about-grid {
             display: grid;
             grid-template-columns: 1.1fr 0.9fr;
@@ -312,8 +308,6 @@
             margin-bottom: 20px;
         }
 
-        /* Grids like this adjust themselves to the screen size,
-           so we don't need extra mobile rules. */
         .beyond-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
@@ -334,16 +328,13 @@
             font-size: 0.85rem;
         }
 
-        /* Icons used in several places */
         .icon {
             color: var(--rose);
             font-size: 1.4rem;
         }
 
-        /* =========================================
-           7. SKILLS & PROJECTS
-           Both use the same flexible grid.
-        ========================================= */
+        /* Skills and tools */
+
         .skills-grid,
         .projects-grid {
             display: grid;
@@ -351,7 +342,6 @@
             gap: 22px;
         }
 
-        /* Skills */
         .skill-card {
             border-top: 3px solid var(--rose);
         }
@@ -381,10 +371,16 @@
             margin-top: 20px;
         }
 
+        .professional-card p {
+            color: var(--muted);
+            font-size: 0.9rem;
+            margin-top: 8px;
+        }
+
         /* Projects */
+
         .project-card {
             padding: 0;
-            /* lets the image reach the card edges */
             overflow: hidden;
             display: flex;
             flex-direction: column;
@@ -423,7 +419,6 @@
             font-size: 0.9rem;
             margin-bottom: 20px;
             flex-grow: 1;
-            /* pushes tags and link to the bottom */
         }
 
         .project-tags {
@@ -452,9 +447,8 @@
             color: var(--rose-light);
         }
 
-        /* =========================================
-           8. CONTACT
-        ========================================= */
+        /* Contact section */
+
         .contact {
             text-align: center;
         }
@@ -486,9 +480,8 @@
             margin-right: 8px;
         }
 
-        /* =========================================
-           9. FOOTER
-        ========================================= */
+        /* Footer */
+
         footer {
             border-top: 1px solid var(--border);
             padding: 30px 0;
@@ -515,10 +508,10 @@
             font-size: 0.8rem;
         }
 
-        /* =========================================
-           10. MOBILE (one breakpoint is enough)
-        ========================================= */
+        /* Mobile responsiveness */
+
         @media (max-width: 800px) {
+
             .hero-content {
                 text-align: center;
             }
@@ -528,7 +521,6 @@
                 margin-right: auto;
             }
 
-            /* Less empty space */
             section {
                 padding: 45px 0;
             }
@@ -541,7 +533,6 @@
                 margin-bottom: 28px;
             }
 
-            /* One column layout */
             .hero-grid,
             .about-grid {
                 grid-template-columns: 1fr;
@@ -552,7 +543,6 @@
                 grid-template-columns: 1fr;
             }
 
-            /* Tidier navigation */
             .nav-inner {
                 min-height: auto;
                 padding: 12px 0;
@@ -569,7 +559,6 @@
                 font-size: 0.82rem;
             }
 
-            /* Better text sizes */
             .hero-title {
                 font-size: 2.3rem;
             }
@@ -586,7 +575,6 @@
                 font-size: 1.8rem;
             }
 
-            /* Smaller cards and tighter spacing */
             .card {
                 padding: 22px;
             }
@@ -595,19 +583,16 @@
                 padding: 0;
             }
 
-            /* keep this line AFTER the .card line */
             .skills-grid,
             .projects-grid {
                 gap: 16px;
             }
 
-            /* Full-width button */
             .hero-buttons .btn {
                 width: 100%;
                 justify-content: center;
             }
 
-            /* Contact details stacked neatly */
             .contact-details {
                 flex-direction: column;
                 gap: 14px;
@@ -616,300 +601,642 @@
     </style>
 </head>
 
-
 <body>
 
-    <!-- NAVIGATION -->
+    <!-- Navigation -->
+
     <header class="navbar">
+
         <div class="container nav-inner">
 
-            <a href="#home" class="brand">Fatima<span>Dev.</span></a>
+            <a href="#home" class="brand">
+                Fatima<span>Dev.</span>
+            </a>
 
             <nav aria-label="Main navigation">
+
                 <ul class="nav-links">
                     <li><a href="#about">About</a></li>
-                    <li><a href="#skills">Skills</a></li>
+                    <li><a href="#skills">Technical Skills</a></li>
+                    <li><a href="#professional">Professional Skills</a></li>
+                    <li><a href="#tools">Tools</a></li>
                     <li><a href="#projects">Projects</a></li>
                     <li><a href="#contact">Contact</a></li>
                 </ul>
+
             </nav>
 
         </div>
-    </header>
 
+    </header>
 
     <main>
 
-        <!-- HERO -->
+        <!-- Hero section -->
+
         <section id="home">
+
             <div class="container hero-grid">
 
                 <div class="hero-content">
+
                     <div class="hero-label">
-                        <i class="fa-solid fa-star"></i> WELCOME TO MY DIGITAL CORNER
+                        <i class="fa-solid fa-star"></i>
+                        WELCOME TO MY DIGITAL CORNER
                     </div>
 
-                    <h1 class="hero-title">Hi, I'm <span>Fatima Abdirizak Osman</span></h1>
+                    <h1 class="hero-title">
+                        Hi, I'm
+                        <span>Fatima Abdirizak Osman</span>
+                    </h1>
 
                     <p class="hero-description">
-                        I’m interested in how business and technology come together to shape ideas, solve problems and
-                        create meaningful solutions.
+                        I’m interested in how business and technology come together
+                        to shape ideas, solve problems and create meaningful solutions.
                     </p>
 
                     <div class="hero-buttons">
-                        <a href="#projects" class="btn btn-primary">Explore My Work <i
-                                class="fa-solid fa-arrow-right"></i></a>
+
+                        <a href="#projects" class="btn btn-primary">
+                            Explore My Work
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+
                     </div>
+
                 </div>
 
                 <div class="card hero-card">
+
                     <span class="card-caption">My approach</span>
+
                     <h2>Ideas with purpose.</h2>
 
                     <p>
-                        I believe in taking the time to understand, staying open to new perspectives and finding
-                        thoughtful ways forward. Every challenge is an opportunity to learn something new.
+                        I believe in taking the time to understand, staying open
+                        to new perspectives and finding thoughtful ways forward.
+                        Every challenge is an opportunity to learn something new.
                     </p>
 
-                    <div class="hero-principle"><i class="fa-solid fa-brain"></i> Think with curiosity</div>
-                    <div class="hero-principle"><i class="fa-solid fa-pen-ruler"></i> Create with purpose</div>
-                    <div class="hero-principle"><i class="fa-solid fa-arrow-trend-up"></i> Keep moving forward</div>
+                    <div class="hero-principle">
+                        <i class="fa-solid fa-brain"></i>
+                        Think with curiosity
+                    </div>
+
+                    <div class="hero-principle">
+                        <i class="fa-solid fa-pen-ruler"></i>
+                        Create with purpose
+                    </div>
+
+                    <div class="hero-principle">
+                        <i class="fa-solid fa-arrow-trend-up"></i>
+                        Keep moving forward
+                    </div>
+
                 </div>
 
             </div>
+
         </section>
 
+        <!-- About section -->
 
-        <!-- ABOUT -->
         <section id="about">
+
             <div class="container">
 
                 <div class="section-header">
+
                     <span class="section-label">01 / About Me</span>
+
                     <h2 class="section-title">Hello World!</h2>
+
                 </div>
 
                 <div class="about-grid">
 
                     <div class="card about-story">
+
                         <p>
-                            I have always been curious about the ways business and technology connect, and how their
-                            combination can make a difference.
-                            My background in <strong>Business and Information Technology</strong> has shaped my
-                            appreciation
-                            for how the two fields come together to create meaningful solutions.
+                            I have always been curious about the ways business
+                            and technology connect, and how their combination
+                            can make a difference. My background in
+                            <strong>Business and Information Technology</strong>
+                            has shaped my appreciation for how the two fields
+                            come together to create meaningful solutions.
                         </p>
+
                         <p>
-                            I enjoy web design and the creative process of bringing ideas to life. I also love exploring
-                            new interests, learning new skills and challenging myself along the way.
+                            I enjoy web design and the creative process of
+                            bringing ideas to life. I also love exploring
+                            new interests, learning new skills and challenging
+                            myself along the way.
                         </p>
+
                     </div>
 
                     <div>
-                        <h3 class="beyond-heading">Activities I enjoy beyond the screen.</h3>
+
+                        <h3 class="beyond-heading">
+                            Activities I enjoy beyond the screen.
+                        </h3>
 
                         <div class="beyond-grid">
 
                             <div class="card beyond-card">
+
                                 <i class="icon fa-solid fa-book-open"></i>
+
                                 <h3>Reading</h3>
-                                <p>I find comfort in reading and the worlds I get to explore.</p>
+
+                                <p>
+                                    I find comfort in reading and the worlds
+                                    I get to explore.
+                                </p>
+
                             </div>
 
                             <div class="card beyond-card">
+
                                 <i class="icon fa-solid fa-map-location-dot"></i>
+
                                 <h3>Exploring New Places</h3>
-                                <p>I enjoy discovering new places and making memories.</p>
+
+                                <p>
+                                    I enjoy discovering new places
+                                    and making memories.
+                                </p>
+
                             </div>
 
                             <div class="card beyond-card">
+
                                 <i class="icon fa-solid fa-lightbulb"></i>
+
                                 <h3>Learning New Skills</h3>
-                                <p>I find joy in learning and discovering new interests.</p>
+
+                                <p>
+                                    I find joy in learning and discovering
+                                    new interests.
+                                </p>
+
                             </div>
 
                         </div>
+
                     </div>
 
                 </div>
+
             </div>
+
         </section>
 
+        <!-- Technical skills -->
 
-        <!-- SKILLS -->
         <section id="skills">
+
             <div class="container">
 
                 <div class="section-header">
-                    <span class="section-label">02 / My Toolkit</span>
-                    <h2 class="section-title">Skills & Tech Stack.</h2>
+
+                    <span class="section-label">02 / Technical Skills</span>
+
+                    <h2 class="section-title">My Technical Toolkit.</h2>
+
                     <p class="section-description">
-                        A growing collection of technical skills, business knowledge and tools that support my learning
+                        A growing collection of technical skills and
+                        business knowledge that support my learning
                         and projects.
                     </p>
+
                 </div>
 
                 <div class="skills-grid">
 
                     <div class="card skill-card">
+
                         <i class="icon fa-solid fa-laptop-code"></i>
+
                         <h3>Web Development</h3>
+
                         <div class="skill-pills">
+
                             <span class="skill-pill">HTML5</span>
                             <span class="skill-pill">CSS3</span>
                             <span class="skill-pill">CSS Grid</span>
                             <span class="skill-pill">Responsive Design</span>
+
                         </div>
+
                     </div>
 
                     <div class="card skill-card">
+
                         <i class="icon fa-solid fa-chart-line"></i>
+
                         <h3>Business & Data</h3>
+
                         <div class="skill-pills">
-                            <span class="skill-pill">Business Studies</span>
-                            <span class="skill-pill">Statistics</span>
+
+                            <span class="skill-pill">Business Analysis</span>
+                            <span class="skill-pill">Data Interpretation</span>
+                            <span class="skill-pill">Data Visualization</span>
+                            <span class="skill-pill">Statistical Analysis</span>
                             <span class="skill-pill">Microsoft Excel</span>
                             <span class="skill-pill">Data Analytics</span>
+
                         </div>
-                        <p class="learning-note">
-                            <i class="fa-solid fa-book-open"></i> Currently developing my data analytics skills.
-                        </p>
+
                     </div>
 
                     <div class="card skill-card">
-                        <i class="icon fa-solid fa-toolbox"></i>
-                        <h3>Programming & Tools</h3>
+
+                        <i class="icon fa-solid fa-code"></i>
+
+                        <h3>Programming</h3>
+
                         <div class="skill-pills">
+
                             <span class="skill-pill">C</span>
                             <span class="skill-pill">C++</span>
-                            <span class="skill-pill">Visual Studio Code</span>
-                            <span class="skill-pill">GitHub</span>
-                            <span class="skill-pill">Microsoft Office</span>
+                            <span class="skill-pill">Javascript</span>
+
                         </div>
+
                     </div>
 
                 </div>
+
             </div>
+
         </section>
 
+        <!-- Professional skills -->
 
-        <!-- PROJECTS -->
-        <section id="projects">
+        <section id="professional">
+
             <div class="container">
 
                 <div class="section-header">
-                    <span class="section-label">03 / Selected Work</span>
-                    <h2 class="section-title">A Few Things I've Created.</h2>
+
+                    <span class="section-label">03 / How I Work</span>
+
+                    <h2 class="section-title">Professional Strengths.</h2>
+
                     <p class="section-description">
-                        A selection of projects where I put my ideas, creativity and developing technical skills into
-                        practice.
+                        Beyond technical knowledge, I value the personal
+                        and interpersonal skills that make working and
+                        learning together meaningful.
                     </p>
+
+                </div>
+
+                <div class="skills-grid">
+
+                    <div class="card skill-card professional-card">
+
+                        <i class="icon fa-solid fa-comments"></i>
+
+                        <h3>Communication</h3>
+
+                        <p>
+                           Able to share ideas clearly, listen attentively and communicate well with others in different situations.
+                        </p>
+
+                    </div>
+
+                    <div class="card skill-card professional-card">
+
+                        <i class="icon fa-solid fa-people-group"></i>
+
+                        <h3>Teamwork & Collaboration</h3>
+
+                        <p>
+                          I Enjoy working with others, sharing ideas and contributing to group efforts to achieve common goals.
+                        </p>
+
+                    </div>
+
+                    <div class="card skill-card professional-card">
+
+                        <i class="icon fa-solid fa-lightbulb"></i>
+
+                        <h3>Problem-Solving</h3>
+
+                        <p>
+                            Able to think through challenges, consider different solutions and find practical ways forward.
+                        </p>
+
+                    </div>
+
+                    <div class="card skill-card professional-card">
+
+                        <i class="icon fa-solid fa-headset"></i>
+
+                        <h3>Adaptability</h3>
+
+                        <p>
+                           Willing to learn new things, adjust to different situations and embrace new experiences.
+                        </p>
+
+                    </div>
+
+                    <div class="card skill-card professional-card">
+
+                        <i class="icon fa-solid fa-clock"></i>
+
+                        <h3>Time Management</h3>
+
+                        <p>
+                           Able to organise tasks, meet deadlines and balance different responsibilities effectively.
+                        </p>
+
+                    </div>
+
+                    <div class="card skill-card professional-card">
+
+                        <i class="icon fa-solid fa-magnifying-glass"></i>
+
+                        <h3>Attention to Detail</h3>
+
+                        <p>
+                            Careful when handling tasks, with a focus on accuracy, consistency and producing quality work.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Tools and platforms -->
+
+        <section id="tools">
+
+            <div class="container">
+
+                <div class="section-header">
+
+                    <span class="section-label">04 / My Workspace</span>
+
+                    <h2 class="section-title">Tools & Platforms.</h2>
+
+                    <p class="section-description">
+                        The applications and platforms I use to learn,
+                        develop ideas and work on projects.
+                    </p>
+
+                </div>
+
+                <div class="skills-grid">
+
+                    <div class="card skill-card">
+
+                        <i class="icon fa-solid fa-laptop-code"></i>
+
+                        <h3>Development</h3>
+
+                        <div class="skill-pills">
+
+                            <span class="skill-pill">Visual Studio Code</span>
+                            <span class="skill-pill">GitHub</span>
+
+                        </div>
+
+                    </div>
+
+                    <div class="card skill-card">
+
+                        <i class="icon fa-solid fa-file-excel"></i>
+
+                        <h3>Productivity</h3>
+
+                        <div class="skill-pills">
+
+                            <span class="skill-pill">Microsoft Word</span>
+                            <span class="skill-pill">Microsoft Excel</span>
+                            <span class="skill-pill">Microsoft PowerPoint</span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Projects -->
+
+        <section id="projects">
+
+            <div class="container">
+
+                <div class="section-header">
+
+                    <span class="section-label">05 / Selected Work</span>
+
+                    <h2 class="section-title">A Few Things I've Created.</h2>
+
+                    <p class="section-description">
+                        A selection of projects where I put my ideas,
+                        creativity and developing technical skills
+                        into practice.
+                    </p>
+
                 </div>
 
                 <div class="projects-grid">
 
                     <article class="card project-card">
-                        <img src="images/pexels-introspectivedsgn-7629194.jpg" alt="Fatima's Motors car rental website">
+
+                        <img src="images/event cleaning.png" alt="Spark and Style cleaning and events website">
+
                         <div class="project-content">
-                            <span class="project-category">Website Design</span>
-                            <h3>Fatima's Motors</h3>
+
+                            <span class="project-category">
+                                Cleaning & Event Services
+                            </span>
+
+                            <h3>Sparkle & Style</h3>
+
                             <p>
-                                A car rental website concept designed to present available vehicles and provide visitors
-                                with a simple way to explore rental options.
+                                A cleaning and events website designed to showcase
+                                professional cleaning services and event decoration
+                                solutions, helping clients create spotless spaces
+                                and beautifully arranged celebrations.
                             </p>
+
                             <div class="project-tags">
+
                                 <span>HTML</span>
                                 <span>CSS</span>
                                 <span>Web Design</span>
+
                             </div>
-                            <a href="Car Rental/index.html" class="project-link">
-                                View Project <i class="fa-solid fa-arrow-up-right-from-square"></i>
+
+                            <a href="Sparkle-Style/sparkle.html" class="project-link">
+                                View Project
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
                             </a>
+
                         </div>
+
                     </article>
 
                     <article class="card project-card">
-                        <img src="images/pexels-sumcig-38323235.jpg" alt="Between the Pages book club website">
+
+                        <img src="images/solar panels.jpeg" alt="Daybreak Solar renewable energy website">
+
                         <div class="project-content">
-                            <span class="project-category">Community Website</span>
-                            <h3>Between the Pages</h3>
+
+                            <span class="project-category">
+                                Renewable Energy
+                            </span>
+
+                            <h3>Daybreak Solar</h3>
+
                             <p>
-                                A book club website concept created to bring readers together and provide a welcoming
-                                space to explore books and reading activities.
+                                A solar energy website created to introduce solar
+                                panel solutions for homes and businesses, highlight
+                                the benefits of renewable energy and help visitors
+                                understand how solar power can provide a more
+                                reliable and sustainable energy alternative.
                             </p>
+
                             <div class="project-tags">
+
                                 <span>HTML</span>
                                 <span>CSS</span>
                                 <span>Web Design</span>
+
                             </div>
-                            <a href="Book Club/index.html" class="project-link">
-                                View Project <i class="fa-solid fa-arrow-up-right-from-square"></i>
+
+                            <a href="Solar Panel/solar.html" class="project-link">
+                                View Project
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
                             </a>
+
                         </div>
+
                     </article>
 
                     <article class="card project-card">
-                        <img src="images/WhatsApp Image 2026-12-02 at 9.08.20 AM.jpeg"
-                            alt="TechAssist IT support website">
+
+                        <img src="images/scam visual.jpeg" alt="Scam Smart online safety awareness website">
+
                         <div class="project-content">
-                            <span class="project-category">Technology Website</span>
-                            <h3>TechAssist</h3>
+
+                            <span class="project-category">
+                                Online Safety & Awareness
+                            </span>
+
+                            <h3>Scam Smart</h3>
+
                             <p>
-                                An IT support website concept designed to introduce technology assistance services and
-                                make technical support information easier to access.
+                                An online safety awareness website designed to help
+                                people recognise common scams, identify suspicious
+                                messages, understand how online fraud happens and
+                                learn practical ways to protect themselves while
+                                using digital platforms.
                             </p>
+
                             <div class="project-tags">
+
                                 <span>HTML</span>
                                 <span>CSS</span>
-                                <span>IT Support</span>
+                                <span>Cybersecurity Awareness</span>
+
                             </div>
-                            <a href="Tech Assist/index.html" class="project-link">
-                                View Project <i class="fa-solid fa-arrow-up-right-from-square"></i>
+
+                            <a href="Scam Smart/scam.html" class="project-link">
+                                View Project
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
                             </a>
+
                         </div>
+
                     </article>
 
                 </div>
+
             </div>
+
         </section>
 
+        <!-- Contact section -->
 
-        <!-- CONTACT -->
         <section id="contact" class="contact">
+
             <div class="container">
 
                 <span class="section-label">Contact Details</span>
+
                 <h2 class="section-title">Let's Talk Technology.</h2>
 
                 <p>
-                    Whether you'd like to connect, share an idea or simply say hello, feel free to reach out.
+                    Whether you'd like to connect, share an idea
+                    or simply say hello, feel free to reach out.
                 </p>
 
                 <div class="contact-details">
-                    <a href="mailto:osmfatima522@gmail.com"><i
-                            class="fa-solid fa-envelope"></i>osmfatima522@gmail.com</a>
-                    <a href="tel:+254796683694"><i class="fa-solid fa-phone"></i>+254 796 683 694</a>
-                    <a href="https://github.com/osmanfatima" target="_blank" rel="noopener noreferrer"><i
-                            class="fa-brands fa-github"></i>GitHub</a>
+
+                    <a href="mailto:osmfatima522@gmail.com">
+                        <i class="fa-solid fa-envelope"></i>
+                        osmfatima522@gmail.com
+                    </a>
+
+                    <a href="tel:+254796683694">
+                        <i class="fa-solid fa-phone"></i>
+                        +254 796 683 694
+                    </a>
+
+                    <a href="https://github.com/osmanfatima" target="_blank" rel="noopener noreferrer">
+
+                        <i class="fa-brands fa-github"></i>
+                        GitHub
+
+                    </a>
+
                 </div>
 
                 <a href="mailto:osmfatima522@gmail.com" class="btn btn-primary">
-                    Email Me <i class="fa-regular fa-paper-plane"></i>
+
+                    Email Me
+                    <i class="fa-regular fa-paper-plane"></i>
+
                 </a>
 
             </div>
+
         </section>
 
     </main>
 
+    <!-- Footer -->
 
-    <!-- FOOTER -->
     <footer>
+
         <div class="container">
-            <p class="footer-brand">Fatima<span>Dev.</span></p>
-            <p class="footer-tagline">Building Ideas, One Line at a Time.</p>
-            <p class="footer-copy">© 2026 Fatima Abdirizak Osman.</p>
+
+            <p class="footer-brand">
+                Fatima<span>Dev.</span>
+            </p>
+
+            <p class="footer-tagline">
+                Building Ideas, One Line at a Time.
+            </p>
+
+            <p class="footer-copy">
+                © 2026 Fatima Abdirizak Osman.
+            </p>
+
         </div>
+
     </footer>
 
 </body>

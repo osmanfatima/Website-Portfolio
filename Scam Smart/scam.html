@@ -1,0 +1,1421 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="ScamSmart helps people in Kenya recognise online scams, protect personal information and stay safe online.">
+
+    <title>ScamSmart | Stay Safe Online</title>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --navy: #172b40;
+            --orange: #d97850;
+            --cream: #f8f7f3;
+            --muted: #687582;
+            --line: #e6e3dc;
+            --peach: #e99a73;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 25px;
+        }
+
+        body {
+            font-family: "DM Sans", sans-serif;
+            background: var(--cream);
+            color: #202c3a;
+            line-height: 1.7;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        button,
+        a {
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        a:focus-visible,
+        summary:focus-visible {
+            outline: 3px solid var(--orange);
+            outline-offset: 5px;
+        }
+
+        .wrap {
+            width: 88%;
+            max-width: 1120px;
+            margin: auto;
+        }
+
+        section {
+            padding: 85px 0;
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: "Manrope", sans-serif;
+            line-height: 1.2;
+        }
+
+        h2 {
+            font-size: clamp(30px, 4vw, 43px);
+            color: var(--navy);
+            margin-bottom: 15px;
+        }
+
+        .section-intro {
+            max-width: 650px;
+            color: var(--muted);
+            margin-bottom: 38px;
+        }
+
+        .eyebrow {
+            display: block;
+            color: var(--orange);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 13px;
+        }
+
+        /* HEADER */
+
+        header {
+            background: var(--navy);
+            color: white;
+        }
+
+        .topbar {
+            min-height: 85px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .logo {
+            color: white;
+            font-family: "Manrope", sans-serif;
+            font-size: 23px;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .logo span {
+            color: var(--peach);
+        }
+
+        nav {
+            display: flex;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: #e5e9ed;
+            font-size: 13px;
+            transition: .2s;
+        }
+
+        nav a:hover {
+            color: var(--peach);
+        }
+
+        /* HERO */
+
+        .hero {
+            padding: 75px 0 105px;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.05fr .95fr;
+            align-items: center;
+            gap: 65px;
+        }
+
+        .hero h1 {
+            font-size: clamp(43px, 6vw, 68px);
+            letter-spacing: -2.5px;
+            max-width: 600px;
+            margin-bottom: 23px;
+        }
+
+        .hero h1 span {
+            color: var(--peach);
+        }
+
+        .hero-text {
+            color: #d3dce4;
+            font-size: 16px;
+            max-width: 490px;
+            margin-bottom: 30px;
+        }
+
+        .hero-button {
+            display: inline-block;
+            background: var(--peach);
+            color: var(--navy);
+            padding: 13px 24px;
+            border-radius: 5px;
+            font-weight: 700;
+            font-size: 14px;
+            transition: .2s;
+        }
+
+        .hero-button:hover {
+            background: #f4b18f;
+            transform: translateY(-2px);
+        }
+
+        .hero-small {
+            display: block;
+            color: #b9c6d0;
+            font-size: 12px;
+            margin-top: 20px;
+        }
+
+        /* MESSAGE PREVIEW */
+
+        .message-area {
+            background: #e9e8e2;
+            padding: 27px;
+            border-radius: 12px;
+            color: #263443;
+            max-width: 440px;
+            margin: auto;
+            box-shadow: 0 18px 45px rgba(0, 0, 0, .15);
+        }
+
+        .message-heading {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-bottom: 1px solid #d5d4ce;
+            padding-bottom: 16px;
+            margin-bottom: 19px;
+        }
+
+        .message-icon {
+            background: #d9d9d1;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            font-weight: 800;
+            color: #465465;
+        }
+
+        .message-heading strong {
+            display: block;
+            font-size: 14px;
+        }
+
+        .message-heading small {
+            color: #78818a;
+            font-size: 12px;
+        }
+
+        .chat-bubble {
+            background: white;
+            padding: 18px;
+            border-radius: 5px 15px 15px 15px;
+            font-size: 14px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, .04);
+        }
+
+        .chat-bubble mark {
+            background: #ffe0d2;
+            color: #9c402a;
+            padding: 1px 3px;
+        }
+
+        .message-time {
+            color: #899098;
+            font-size: 11px;
+            text-align: right;
+            margin-top: 8px;
+        }
+
+        .warning-note {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #fff3ec;
+            color: #9b4d32;
+            padding: 12px;
+            border-radius: 6px;
+            margin-top: 18px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        /* INTRO STRIP */
+
+        .intro-strip {
+            background: #eeeae1;
+            padding: 23px 0;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .intro-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .intro-content strong {
+            color: var(--navy);
+            font-family: "Manrope", sans-serif;
+            font-size: 15px;
+        }
+
+        .intro-content p {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        /* SCAM EXAMPLES */
+
+        .scams {
+            background: var(--cream);
+        }
+
+        .scam-example {
+            background: white;
+            border: 1px solid var(--line);
+            border-radius: 9px;
+            margin-bottom: 16px;
+            overflow: hidden;
+            transition: .2s;
+        }
+
+        .scam-example:hover {
+            border-color: #d9a48e;
+        }
+
+        .scam-example summary {
+            cursor: pointer;
+            list-style: none;
+            padding: 23px 25px;
+        }
+
+        .scam-example summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .scam-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 12px;
+        }
+
+        .scam-type {
+            color: var(--orange);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.3px;
+            text-transform: uppercase;
+        }
+
+        .tap {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .scam-message {
+            font-size: 16px;
+            color: var(--navy);
+            font-weight: 600;
+        }
+
+        .scam-answer {
+            padding: 23px 25px;
+            background: #f4f3ee;
+            border-top: 1px solid var(--line);
+        }
+
+        .scam-answer h3 {
+            font-size: 17px;
+            margin-bottom: 10px;
+            color: var(--navy);
+        }
+
+        .scam-answer ul {
+            padding-left: 20px;
+            color: #596674;
+        }
+
+        .scam-answer li {
+            padding: 4px 0;
+        }
+
+        details[open] .tap {
+            color: var(--orange);
+            font-weight: 700;
+        }
+
+        .details-note {
+            margin-top: 25px;
+            padding: 17px 20px;
+            background: #f1e9df;
+            border-radius: 6px;
+            color: #695a4e;
+            font-size: 13px;
+        }
+
+        /* PROTECTION HABITS */
+
+        .habits {
+            background: white;
+        }
+
+        .habit-list {
+            border-top: 1px solid var(--line);
+        }
+
+        .habit {
+            display: grid;
+            grid-template-columns: 70px 1fr;
+            gap: 20px;
+            padding: 26px 0;
+            border-bottom: 1px solid var(--line);
+            align-items: start;
+        }
+
+        .habit-number {
+            color: var(--orange);
+            font-family: "Manrope", sans-serif;
+            font-size: 23px;
+            font-weight: 800;
+        }
+
+        .habit h3 {
+            font-size: 20px;
+            color: var(--navy);
+            margin-bottom: 5px;
+        }
+
+        .habit p {
+            max-width: 680px;
+            color: var(--muted);
+        }
+
+        /* PASSWORD SECTION */
+
+        .passwords {
+            background: #eeede7;
+        }
+
+        .password-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-top: 35px;
+        }
+
+        .password-item {
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            border: 1px solid #e3e0d8;
+        }
+
+        .password-item h3 {
+            color: var(--navy);
+            font-size: 17px;
+            margin-bottom: 12px;
+        }
+
+        .password-item p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .password-label {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 13px;
+        }
+
+        .weak {
+            color: #bd5945;
+        }
+
+        .better {
+            color: #b17b2e;
+        }
+
+        .strong {
+            color: #27805d;
+        }
+
+        .password-note {
+            margin-top: 25px;
+            font-size: 14px;
+            color: var(--muted);
+            max-width: 750px;
+        }
+
+        /* QUICK CHECKLIST */
+
+        .checklist {
+            background: white;
+        }
+
+        .check-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .check-item {
+            display: flex;
+            gap: 15px;
+            align-items: flex-start;
+            padding: 20px;
+            background: #f7f5ef;
+            border: 1px solid var(--line);
+            border-radius: 7px;
+        }
+
+        .check-icon {
+            background: #f3dfd2;
+            color: #a45135;
+            width: 34px;
+            height: 34px;
+            flex-shrink: 0;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            font-weight: 800;
+        }
+
+        .check-item h3 {
+            font-size: 15px;
+            color: var(--navy);
+            margin-bottom: 5px;
+        }
+
+        .check-item p {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        /* HELP SECTION */
+
+        .help-section {
+            background: var(--cream);
+        }
+
+        .help-box {
+            background: white;
+            border: 1px solid var(--line);
+            border-left: 5px solid var(--orange);
+            padding: 35px;
+            border-radius: 7px;
+        }
+
+        .help-box h2 {
+            font-size: 32px;
+        }
+
+        .help-box>p {
+            color: var(--muted);
+            margin-bottom: 20px;
+        }
+
+        .help-box ol {
+            padding-left: 22px;
+        }
+
+        .help-box li {
+            padding: 7px 0;
+            color: #465463;
+        }
+
+        /* KENYAN RESOURCES */
+
+        .resources {
+            margin-top: 35px;
+        }
+
+        .resources h3 {
+            color: var(--navy);
+            font-size: 20px;
+            margin-bottom: 17px;
+        }
+
+        .resource-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .resource {
+            background: #f1f0eb;
+            border: 1px solid var(--line);
+            border-radius: 7px;
+            padding: 22px;
+        }
+
+        .resource h4 {
+            color: var(--navy);
+            font-size: 15px;
+            margin-bottom: 7px;
+        }
+
+        .resource p {
+            color: var(--muted);
+            font-size: 13px;
+            margin-bottom: 12px;
+        }
+
+        .resource a {
+            color: #a45135;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .resource a:hover {
+            text-decoration: underline;
+        }
+
+        .resource-note {
+            color: var(--muted);
+            font-size: 12px;
+            margin-top: 15px;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: var(--navy);
+            color: white;
+            padding: 55px 0 25px;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .footer-title {
+            font-family: "Manrope", sans-serif;
+            font-weight: 800;
+            font-size: 29px;
+        }
+
+        .footer-title span {
+            color: var(--peach);
+        }
+
+        footer p {
+            color: #c3cdd6;
+            max-width: 390px;
+            font-size: 14px;
+            margin-top: 10px;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        .footer-links a {
+            color: #c3cdd6;
+            font-size: 13px;
+        }
+
+        .footer-links a:hover {
+            color: var(--peach);
+        }
+
+        .disclaimer {
+            background: #20384f;
+            border-radius: 6px;
+            padding: 17px 20px;
+            margin-top: 35px;
+            color: #c3cdd6;
+            font-size: 12px;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #3a4b5d;
+            margin-top: 30px;
+            padding-top: 20px;
+            color: #aebbc6;
+            font-size: 12px;
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 760px) {
+            .wrap {
+                width: 90%;
+            }
+
+            .topbar {
+                padding: 20px 0;
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            nav {
+                gap: 13px 18px;
+            }
+
+            nav a {
+                font-size: 12px;
+            }
+
+            .hero {
+                padding: 55px 0 75px;
+            }
+
+            .hero-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .hero h1 {
+                font-size: 46px;
+            }
+
+            .message-area {
+                width: 100%;
+                padding: 20px;
+            }
+
+            section {
+                padding: 65px 0;
+            }
+
+            .password-grid,
+            .check-grid,
+            .resource-list {
+                grid-template-columns: 1fr;
+            }
+
+            .habit {
+                grid-template-columns: 45px 1fr;
+                gap: 12px;
+            }
+
+            .scam-example summary,
+            .scam-answer {
+                padding: 20px;
+            }
+
+            .scam-top {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 5px;
+            }
+
+            .help-box {
+                padding: 25px 20px;
+            }
+
+            .footer-content {
+                flex-direction: column;
+            }
+
+            .intro-content {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .hero h1 {
+                font-size: 39px;
+            }
+
+            .scam-message {
+                font-size: 14px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            *,
+            *::before,
+            *::after {
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header id="top">
+
+        <div class="wrap topbar">
+
+            <a href="#top" class="logo">Scam<span>Smart.</span></a>
+
+            <nav aria-label="Main navigation">
+                <a href="#spot">Spot a scam</a>
+                <a href="#habits">Stay protected</a>
+                <a href="#passwords">Passwords</a>
+                <a href="#checklist">Safety checklist</a>
+                <a href="#help">Need help?</a>
+            </nav>
+
+        </div>
+
+        <!-- HERO -->
+
+        <div class="hero">
+
+            <div class="wrap hero-grid">
+
+                <div>
+
+                    <span class="eyebrow">A little more awareness goes a long way</span>
+
+                    <h1>Not every message deserves <span>your trust.</span></h1>
+
+                    <p class="hero-text">
+                        From fake job offers to suspicious mobile money messages,
+                        online scams are becoming harder to recognise. Learn what
+                        to look out for before you click, share or send anything.
+                    </p>
+
+                    <a href="#spot" class="hero-button">Learn to spot a scam</a>
+
+                    <span class="hero-small">
+                        Simple lessons. Practical advice. Safer digital habits.
+                    </span>
+
+                </div>
+
+                <div class="message-area">
+
+                    <div class="message-heading">
+
+                        <div class="message-icon">?</div>
+
+                        <div>
+                            <strong>Unknown number</strong>
+                            <small>Text message · Example</small>
+                        </div>
+
+                    </div>
+
+                    <div class="chat-bubble">
+                        Congratulations! You have been selected
+                        to receive KSh 20,000. Claim your reward
+                        <mark>within the next 30 minutes</mark>.
+                        Click this link and enter your personal details
+                        to receive your money.
+                    </div>
+
+                    <div class="message-time">11:42 AM</div>
+
+                    <div class="warning-note">
+                        <span>!</span>
+                        Something doesn't feel right here.
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </header>
+
+    <main>
+
+        <!-- INTRO STRIP -->
+
+        <div class="intro-strip">
+
+            <div class="wrap intro-content">
+
+                <strong>Think before you click. Check before you trust.</strong>
+
+                <p>Online safety begins with small everyday decisions.</p>
+
+            </div>
+
+        </div>
+
+
+        <!-- SPOT A SCAM -->
+
+        <section class="scams" id="spot">
+
+            <div class="wrap">
+
+                <span class="eyebrow">Know what to look for</span>
+
+                <h2>Would you trust these messages?</h2>
+
+                <p class="section-intro">
+                    Some scams look convincing at first. Read the examples below
+                    and open each one to find out what should make you suspicious.
+                </p>
+
+                <details class="scam-example">
+
+                    <summary>
+
+                        <div class="scam-top">
+                            <span class="scam-type">Example 01 · Mobile money</span>
+                            <span class="tap">Read the explanation ↓</span>
+                        </div>
+
+                        <p class="scam-message">
+                            "I accidentally sent you KSh 5,000. Please send it
+                            back to this number immediately. I really need it."
+                        </p>
+
+                    </summary>
+
+                    <div class="scam-answer">
+
+                        <h3>Take a moment before sending anything.</h3>
+
+                        <ul>
+                            <li>Someone is asking you to send money to a different number.</li>
+                            <li>The message may be designed to make you feel guilty or rushed.</li>
+                            <li>Check your actual transaction history rather than relying on a message or screenshot.
+                            </li>
+                            <li>Contact your mobile money provider through its official channels if you are unsure.</li>
+                        </ul>
+
+                    </div>
+
+                </details>
+
+
+                <details class="scam-example">
+
+                    <summary>
+
+                        <div class="scam-top">
+                            <span class="scam-type">Example 02 · Fake job offer</span>
+                            <span class="tap">Read the explanation ↓</span>
+                        </div>
+
+                        <p class="scam-message">
+                            "Earn KSh 8,000 daily from home! No experience needed.
+                            Pay a small registration fee to secure your position."
+                        </p>
+
+                    </summary>
+
+                    <div class="scam-answer">
+
+                        <h3>Check the offer before committing.</h3>
+
+                        <ul>
+                            <li>Guaranteed high earnings with very little information about the work are suspicious.
+                            </li>
+                            <li>Be careful when an unknown recruiter asks for an upfront payment.</li>
+                            <li>Look for the company's official website and independently verify the vacancy.</li>
+                            <li>Do not share identity or banking information until you have verified who you are dealing
+                                with.</li>
+                        </ul>
+
+                    </div>
+
+                </details>
+
+
+                <details class="scam-example">
+
+                    <summary>
+
+                        <div class="scam-top">
+                            <span class="scam-type">Example 03 · Account security</span>
+                            <span class="tap">Read the explanation ↓</span>
+                        </div>
+
+                        <p class="scam-message">
+                            "Your account has been suspended. Verify your details
+                            immediately using this link to avoid permanent closure."
+                        </p>
+
+                    </summary>
+
+                    <div class="scam-answer">
+
+                        <h3>Don't let an urgent message make the decision for you.</h3>
+
+                        <ul>
+                            <li>Unexpected threats about account closure are a common pressure tactic.</li>
+                            <li>The link may lead to a fake website designed to collect your details.</li>
+                            <li>Visit the organisation's official website yourself instead of using the message link.
+                            </li>
+                            <li>Never share your PIN, password or one-time verification code.</li>
+                        </ul>
+
+                    </div>
+
+                </details>
+
+
+                <details class="scam-example">
+
+                    <summary>
+
+                        <div class="scam-top">
+                            <span class="scam-type">Example 04 · Scholarship offer</span>
+                            <span class="tap">Read the explanation ↓</span>
+                        </div>
+
+                        <p class="scam-message">
+                            "Congratulations! You qualify for a fully funded
+                            international scholarship. Pay KSh 2,500 to process
+                            your application today."
+                        </p>
+
+                    </summary>
+
+                    <div class="scam-answer">
+
+                        <h3>A scholarship should always be verified.</h3>
+
+                        <ul>
+                            <li>Be cautious when an unknown organisation promises guaranteed scholarships in exchange
+                                for payment.</li>
+                            <li>Check whether the scholarship is listed on the institution's official website.</li>
+                            <li>Look for the organisation's real contact details and application requirements.</li>
+                            <li>Do not send identity documents or personal information to unverified accounts.</li>
+                        </ul>
+
+                    </div>
+
+                </details>
+
+
+                <details class="scam-example">
+
+                    <summary>
+
+                        <div class="scam-top">
+                            <span class="scam-type">Example 05 · Online shopping</span>
+                            <span class="tap">Read the explanation ↓</span>
+                        </div>
+
+                        <p class="scam-message">
+                            "Brand new smartphone at 80% off! Limited stock.
+                            Send the full payment now and we will deliver tomorrow."
+                        </p>
+
+                    </summary>
+
+                    <div class="scam-answer">
+
+                        <h3>Check the seller before making payment.</h3>
+
+                        <ul>
+                            <li>Unusually low prices and pressure to pay immediately deserve extra caution.</li>
+                            <li>Look for independent reviews and a verifiable business presence.</li>
+                            <li>Be careful with sellers who refuse reasonable verification or use suspicious payment
+                                arrangements.</li>
+                            <li>Use trusted shopping platforms and payment methods with appropriate buyer protection.
+                            </li>
+                        </ul>
+
+                    </div>
+
+                </details>
+
+                <div class="details-note">
+                    <strong>Remember:</strong> These are educational examples.
+                    A single warning sign does not prove fraud, but it is a good
+                    reason to stop and verify before taking action.
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- PROTECTION HABITS -->
+
+        <section class="habits" id="habits">
+
+            <div class="wrap">
+
+                <span class="eyebrow">Everyday online safety</span>
+
+                <h2>Four habits worth keeping.</h2>
+
+                <p class="section-intro">
+                    You don't need to be a technology expert to protect yourself.
+                    A few simple habits can make a real difference.
+                </p>
+
+                <div class="habit-list">
+
+                    <div class="habit">
+                        <div class="habit-number">01</div>
+                        <div>
+                            <h3>Pause before you act.</h3>
+                            <p>
+                                Be cautious when a message creates panic, promises
+                                instant rewards or insists that you must act immediately.
+                                Give yourself time to think.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="habit">
+                        <div class="habit-number">02</div>
+                        <div>
+                            <h3>Verify who you're speaking to.</h3>
+                            <p>
+                                If a message claims to be from a bank, company or
+                                someone you know, contact them using details you
+                                already trust.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="habit">
+                        <div class="habit-number">03</div>
+                        <div>
+                            <h3>Keep your private details private.</h3>
+                            <p>
+                                Your PINs, passwords and one-time codes should not
+                                be shared with anyone, even someone claiming to be
+                                from customer support.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="habit">
+                        <div class="habit-number">04</div>
+                        <div>
+                            <h3>Report suspicious activity.</h3>
+                            <p>
+                                If you receive a suspicious message or notice unusual
+                                activity, report it to the relevant bank, mobile provider
+                                or organisation through its official channels.
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- PASSWORDS -->
+
+        <section class="passwords" id="passwords">
+
+            <div class="wrap">
+
+                <span class="eyebrow">Protect your accounts</span>
+
+                <h2>Give your passwords a second thought.</h2>
+
+                <p class="section-intro">
+                    A password is often the first thing standing between your
+                    personal information and someone trying to access it.
+                    Here are a few things worth knowing.
+                </p>
+
+                <div class="password-grid">
+
+                    <div class="password-item">
+                        <span class="password-label weak">Easy to guess</span>
+                        <h3>Using personal details</h3>
+                        <p>
+                            Names, birthdays, phone numbers, simple number patterns
+                            and common words can make passwords easier to guess.
+                        </p>
+                    </div>
+
+                    <div class="password-item">
+                        <span class="password-label better">A better start</span>
+                        <h3>Choose longer passwords</h3>
+                        <p>
+                            Use a long password or passphrase that is difficult
+                            to predict. Avoid familiar phrases and obvious patterns.
+                        </p>
+                    </div>
+
+                    <div class="password-item">
+                        <span class="password-label strong">A safer habit</span>
+                        <h3>Make every password different</h3>
+                        <p>
+                            Use a unique password for each important account.
+                            A trusted password manager can help you keep track of them.
+                        </p>
+                    </div>
+
+                </div>
+
+                <p class="password-note">
+                    Remember: length and uniqueness matter. Never reuse the same
+                    password for all your accounts. Where available, switch on
+                    two-step verification for an extra layer of protection.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- SAFETY CHECKLIST -->
+
+        <section class="checklist" id="checklist">
+
+            <div class="wrap">
+
+                <span class="eyebrow">Before you click or share</span>
+
+                <h2>Your quick safety checklist.</h2>
+
+                <p class="section-intro">
+                    Before responding to an unexpected message, take a moment
+                    to consider these simple questions.
+                </p>
+
+                <div class="check-grid">
+
+                    <div class="check-item">
+                        <div class="check-icon">01</div>
+                        <div>
+                            <h3>Do I recognise the sender?</h3>
+                            <p>
+                                Check the sender's identity independently,
+                                especially if the message is unexpected.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="check-item">
+                        <div class="check-icon">02</div>
+                        <div>
+                            <h3>Am I being rushed?</h3>
+                            <p>
+                                Be careful when someone creates urgency or
+                                threatens consequences if you delay.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="check-item">
+                        <div class="check-icon">03</div>
+                        <div>
+                            <h3>Are they requesting private information?</h3>
+                            <p>
+                                Never share your PIN, password or verification
+                                codes with someone through an unexpected message.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="check-item">
+                        <div class="check-icon">04</div>
+                        <div>
+                            <h3>Can I verify the information?</h3>
+                            <p>
+                                Check the claim through an official website,
+                                trusted contact or verified organisation.
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- WHAT TO DO -->
+
+        <section class="help-section" id="help">
+
+            <div class="wrap">
+
+                <div class="help-box">
+
+                    <span class="eyebrow">It can happen to anyone</span>
+
+                    <h2>Think you've been scammed?</h2>
+
+                    <p>
+                        Don't panic or blame yourself. What matters now is taking
+                        steps to protect your accounts and limit further problems.
+                    </p>
+
+                    <ol>
+                        <li>
+                            Stop communicating with the suspicious account.
+                            Do not send any more money or personal information.
+                        </li>
+
+                        <li>
+                            Contact your bank or mobile money provider using
+                            its official contact details as soon as possible.
+                        </li>
+
+                        <li>
+                            Change passwords for affected accounts, especially
+                            your email and financial accounts.
+                        </li>
+
+                        <li>
+                            Save relevant messages and transaction records.
+                            They may help when making a report.
+                        </li>
+
+                        <li>
+                            Report the incident to the relevant authorities
+                            through their official reporting channels.
+                        </li>
+                    </ol>
+
+                </div>
+
+
+                <!-- KENYAN REPORTING RESOURCES -->
+
+                <div class="resources">
+
+                    <h3>Where to find help in Kenya</h3>
+
+                    <div class="resource-list">
+
+                        <div class="resource">
+                            <h4>KE-CIRT/CC</h4>
+                            <p>
+                                The Kenya Computer Incident Response Team
+                                coordinates responses to cybersecurity incidents
+                                and provides information about online threats.
+                            </p>
+                            <a href="https://www.ke-cirt.go.ke/" target="_blank" rel="noopener noreferrer">
+                                Visit official website →
+                            </a>
+                        </div>
+
+                        <div class="resource">
+                            <h4>Directorate of Criminal Investigations</h4>
+                            <p>
+                                The DCI provides information about criminal
+                                investigations and official reporting channels.
+                            </p>
+                            <a href="https://www.dci.go.ke/" target="_blank" rel="noopener noreferrer">
+                                Visit official website →
+                            </a>
+                        </div>
+
+                    </div>
+
+                    <p class="resource-note">
+                        Always confirm current reporting procedures and contact
+                        details directly through the official websites.
+                        If money or an account is involved, contact your
+                        financial service provider immediately as well.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <div class="wrap">
+
+            <div class="footer-content">
+
+                <div>
+
+                    <div class="footer-title">
+                        Scam<span>Smart.</span>
+                    </div>
+
+                    <p>
+                        A little awareness can go a long way.
+                        Think carefully, check twice and stay safer online.
+                    </p>
+
+                </div>
+
+                <div class="footer-links">
+
+                    <a href="#top">Back to top ↑</a>
+                    <a href="#spot">Recognising scams</a>
+                    <a href="#habits">Online safety habits</a>
+                    <a href="#passwords">Password protection</a>
+                    <a href="#help">Get help</a>
+
+                </div>
+
+            </div>
+
+            <div class="disclaimer">
+                <strong>About this project:</strong>
+                ScamSmart is an educational digital awareness project
+                designed to help people understand common online scams
+                and practise safer internet habits. It is not a financial,
+                legal or cybersecurity response service.
+            </div>
+
+            <div class="footer-bottom">
+                © 2026 ScamSmart · Digital awareness and online safety
+            </div>
+
+        </div>
+
+    </footer>
+
+</body>
+
+</html>
